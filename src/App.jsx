@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import TabFamilias from './components/TabFamilias';
+import TabMetodos from './components/TabMetodos';
+import TabMitosYJuegos from './components/TabMitosYJuegos';
 
 const INITIAL_TESTIMONIALS = [
   {
@@ -908,191 +911,17 @@ export default function App() {
         {/* ===============================================================
              PESTAÑA 3: PARA FAMILIAS
              =============================================================== */}
-        {activeTab === 'familias' && (
-          <div className="view-transition">
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-10">
-              <div className="text-center max-w-3xl mx-auto space-y-3">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-apricot-100 text-apricot-600 font-bold text-xs uppercase tracking-wider">
-                  Espacio para Madres, Padres y Tutores
-                </span>
-                <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
-                  Familias sin Tabúes: Superando el Pasado
-                </h1>
-                <p className="text-lg text-olive-700/90">
-                  Guía para acompañar a tus hijos adolescentes en Loreto con empatía, diálogo abierto y sin prejuicios.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-[2rem] p-7 sm:p-10 border border-beige-200 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6 space-y-5">
-                  <h2 className="font-display font-extrabold text-2xl text-olive-800">¿Por qué algunos padres viven en el pasado?</h2>
-                  <p className="text-olive-700 text-sm sm:text-base leading-relaxed">
-                    Muchos adultos crecieron bajo la idea de que hablar de sexualidad era "prohibido" o generaba mal comportamiento. Sin embargo, hoy sabemos por la ciencia y la experiencia en Loreto que <strong>el silencio no previene, el silencio desprotege</strong>.
-                  </p>
-                  <p className="text-olive-700 text-sm sm:text-base leading-relaxed">
-                    Cuando en casa se abren canales de comunicación sinceros, los adolescentes acuden a sus padres ante cualquier duda en lugar de buscar respuestas peligrosas en fuentes no confiables.
-                  </p>
-                </div>
-
-                <div className="lg:col-span-6 bg-beige-100 rounded-3xl p-6 border border-beige-200 space-y-4">
-                  <h3 className="font-display font-bold text-xl text-olive-800">Consejos prácticos para la familia:</h3>
-                  <div className="space-y-3 text-sm text-olive-700">
-                    <div className="bg-white p-4 rounded-2xl shadow-sm">
-                      <strong>1. Escucha sin juzgar:</strong> Deja que tu hijo/a hable antes de emitir opiniones o regaños.
-                    </div>
-                    <div className="bg-white p-4 rounded-2xl shadow-sm">
-                      <strong>2. Normaliza las preguntas:</strong> Responder con naturalidad sobre el cuerpo y los cambios quita el morbo y da seguridad.
-                    </div>
-                    <div className="bg-white p-4 rounded-2xl shadow-sm">
-                      <strong>3. Infórmate junto a ellos:</strong> Utiliza herramientas como NEXA para aprender en equipo.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
+        {activeTab === 'familias' && <TabFamilias />}
 
         {/* ===============================================================
              PESTAÑA 4: MÉTODOS Y PREVENCIÓN ITS
              =============================================================== */}
-        {activeTab === 'metodos' && (
-          <div className="view-transition">
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-10">
-              <div className="text-center max-w-3xl mx-auto space-y-3">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 font-bold text-xs uppercase tracking-wider">
-                  Salud y Prevención Responsable
-                </span>
-                <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
-                  Métodos Anticonceptivos y Prevención de ITS
-                </h1>
-                <p className="text-lg text-olive-700/90">
-                  Conoce cómo funcionan los métodos de barrera, hormonales y cómo protegerte de las Infecciones de Transmisión Sexual.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="bg-white rounded-[2rem] p-7 sm:p-9 border border-beige-200 shadow-card space-y-4">
-                  <span className="px-3 py-1 rounded-full bg-olive-100 text-olive-700 font-bold text-xs">Doble Protección</span>
-                  <h2 className="font-display font-extrabold text-2xl text-olive-800">Métodos de Barrera (Preservativos)</h2>
-                  <p className="text-olive-700 text-sm leading-relaxed">
-                    Son los únicos métodos que previenen simultáneamente embarazos no planificados y la transmisión de ITS (como VIH, VPH, sífilis, clamidia). Su uso correcto en cada relación es vital.
-                  </p>
-                  <div className="bg-beige-100 p-4 rounded-2xl text-xs text-olive-800">
-                    <strong>Tip clave:</strong> Nunca uses dos preservativos juntos ni uses lubricantes a base de aceite porque dañan el látex.
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-[2rem] p-7 sm:p-9 border border-beige-200 shadow-card space-y-4">
-                  <span className="px-3 py-1 rounded-full bg-plum-100 text-plum-700 font-bold text-xs">Orientación Médica</span>
-                  <h2 className="font-display font-extrabold text-2xl text-olive-800">Anticonceptivos Hormonales y de Larga Duración</h2>
-                  <p className="text-olive-700 text-sm leading-relaxed">
-                    Pastillas, inyecciones e implantes subdérmicos previenen embarazos con alta eficacia al regular el ciclo, pero <strong>no protegen contra ITS</strong>. Requieren asesoría en un centro de salud amigable.
-                  </p>
-                  <div className="bg-beige-100 p-4 rounded-2xl text-xs text-olive-800">
-                    <strong>Recuerda:</strong> En centros de salud de GERESA Loreto puedes recibir consejería gratuita y confidencial.
-                  </div>
-                </div>
-              </div>
-
-              {/* Bloque ITS */}
-              <div className="bg-plum-600 text-white rounded-[2rem] p-7 sm:p-10 shadow-card space-y-6">
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl">Infecciones de Transmisión Sexual (ITS)</h2>
-                <p className="text-plum-100 text-sm sm:text-base leading-relaxed">
-                  Las ITS son infecciones que se contagian principalmente durante las relaciones sexuales sin protección. Muchas no presentan síntomas al inicio, por lo que los chequeos médicos periódicos son fundamentales para adolescentes sexualmente activos.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  <div className="bg-plum-700/80 p-4 rounded-2xl">
-                    <strong className="block text-apricot-300 mb-1">VIH / SIDA</strong>
-                    <p className="text-xs text-plum-100">Ataca el sistema inmune. Prevenible con preservativo y tratable con TARGA gratuito.</p>
-                  </div>
-                  <div className="bg-plum-700/80 p-4 rounded-2xl">
-                    <strong className="block text-apricot-300 mb-1">VPH (Papiloma)</strong>
-                    <p className="text-xs text-plum-100">Virus muy común. Prevenible mediante vacuna y controles ginecológicos.</p>
-                  </div>
-                  <div className="bg-plum-700/80 p-4 rounded-2xl">
-                    <strong className="block text-apricot-300 mb-1">Sífilis y Clamidia</strong>
-                    <p className="text-xs text-plum-100">Infecciones bacterianas curables con tratamiento médico oportuno.</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
+        {activeTab === 'metodos' && <TabMetodos />}
 
         {/* ===============================================================
              PESTAÑA 5: MITOS Y JUEGOS
              =============================================================== */}
-        {activeTab === 'recursos' && (
-          <div className="view-transition">
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
-              <div className="text-center max-w-3xl mx-auto space-y-3">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 font-bold text-xs uppercase tracking-wider">
-                  Aprende Jugando y Derriba Tabús
-                </span>
-                <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
-                  Detector de Mitos vs. Realidades
-                </h1>
-                <p className="text-lg text-olive-700/90">
-                  Pon a prueba tus conocimientos sobre ESI con nuestro quiz interactivo.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-[2rem] p-7 sm:p-10 border border-beige-200 shadow-card">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                  <div>
-                    <h2 className="font-display font-extrabold text-2xl text-olive-800">Desafío ESI Loreto</h2>
-                    <p className="text-sm text-olive-700">Selecciona si cada afirmación es un Mito o una Realidad.</p>
-                  </div>
-                  <span className="px-4 py-2 rounded-full bg-plum-100 text-plum-700 font-bold text-sm self-start">
-                    Aciertos: {scoreCount} / {MYTH_DATA.length}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {MYTH_DATA.map((myth) => {
-                    const ans = mythsAnswers[myth.id];
-                    return (
-                      <div key={myth.id} className="bg-beige-100 rounded-3xl p-6 border border-beige-200 flex flex-col justify-between">
-                        <div>
-                          <span className="text-xs font-bold uppercase tracking-wider text-plum-600">Afirmación #{myth.id}</span>
-                          <p className="font-display font-bold text-lg text-olive-800 mt-2 mb-4">{myth.statement}</p>
-                        </div>
-
-                        {!ans ? (
-                          <div className="grid grid-cols-2 gap-2">
-                            <button
-                              onClick={() => handleAnswerMyth(myth.id, 'mito')}
-                              className="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition cursor-pointer"
-                            >
-                              Es Mito
-                            </button>
-                            <button
-                              onClick={() => handleAnswerMyth(myth.id, 'realidad')}
-                              className="py-2.5 rounded-xl bg-white hover:bg-olive-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition cursor-pointer"
-                            >
-                              Es Realidad
-                            </button>
-                          </div>
-                        ) : (
-                          <div
-                            className={`mt-3 p-3.5 rounded-2xl text-xs leading-relaxed border ${
-                              ans.isCorrect
-                                ? 'bg-olive-100 text-olive-800 font-medium border-olive-200'
-                                : 'bg-apricot-100 text-olive-900 font-medium border-apricot-300'
-                            }`}
-                          >
-                            {ans.explanation}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
+        {activeTab === 'recursos' && <TabMitosYJuegos />}
 
         {/* ===============================================================
              PESTAÑA 6: TESTIMONIOS (8 VOCES DIVERSAS PRIMERO + FORMULARIO AL FINAL)

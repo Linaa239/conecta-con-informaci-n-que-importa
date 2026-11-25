@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <rect width="320" height="240" rx="24" fill="#F4F0FA"/>
+  <circle cx="160" cy="120" r="88" fill="#E6DDF7" opacity="0.7"/>
+  <!-- Open Book -->
+  <path d="M68 155 C68 155 110 140 160 155 C210 140 252 155 252 155 V185 C252 185 210 170 160 185 C110 170 68 185 68 185 Z" fill="#FFFFFF" stroke="#5E35B1" stroke-width="4"/>
+  <line x1="160" y1="155" x2="160" y2="185" stroke="#5E35B1" stroke-width="3"/>
+  <!-- Speech Bubbles & Lightbulb -->
+  <rect x="75" y="65" width="95" height="52" rx="16" fill="#556B2F"/>
+  <circle cx="102" cy="91" r="4" fill="#FFFFFF"/>
+  <circle cx="122" cy="91" r="4" fill="#FFFFFF"/>
+  <circle cx="142" cy="91" r="4" fill="#FFFFFF"/>
+  <circle cx="215" cy="95" r="32" fill="#FFB74D" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M215 77 V95 L226 102" stroke="#33411C" stroke-width="4" stroke-linecap="round"/>
+</svg>

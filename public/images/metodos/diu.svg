@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F4F6EE"/>
+  <circle cx="200" cy="140" r="105" fill="#E5EBD6" opacity="0.8"/>
+  <!-- Soft uterus/protective silhouette -->
+  <path d="M120 95 C120 65, 165 60, 200 72 C235 60, 280 65, 280 95 C280 130, 245 160, 232 195 L168 195 C155 160, 120 130, 120 95 Z" fill="#FFFFFF" stroke="#CBD7AE" stroke-width="4"/>
+  <!-- T-shaped Copper IUD -->
+  <path d="M150 96 L250 96" stroke="#5E35B1" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="150" cy="96" r="6" fill="#5E35B1"/>
+  <circle cx="250" cy="96" r="6" fill="#5E35B1"/>
+  <line x1="200" y1="96" x2="200" y2="188" stroke="#5E35B1" stroke-width="9" stroke-linecap="round"/>
+  <!-- Copper coil accents -->
+  <rect x="193" y="114" width="14" height="44" rx="4" fill="#FFA726"/>
+  <line x1="193" y1="124" x2="207" y2="124" stroke="#F57C00" stroke-width="2.5"/>
+  <line x1="193" y1="134" x2="207" y2="134" stroke="#F57C00" stroke-width="2.5"/>
+  <line x1="193" y1="144" x2="207" y2="144" stroke="#F57C00" stroke-width="2.5"/>
+  <rect x="165" y="91" width="16" height="10" rx="2" fill="#FFA726"/>
+  <rect x="219" y="91" width="16" height="10" rx="2" fill="#FFA726"/>
+  <!-- Strings -->
+  <path d="M198 188 Q190 218 195 238" stroke="#7E57C2" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M202 188 Q210 218 205 238" stroke="#7E57C2" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+

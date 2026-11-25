@@ -1,130 +1,138 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEXA | Educación Sexual Integral en Loreto</title>
-    <link rel="icon" type="image/png" href="/images/logo_nexa.png" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXA | Educación Sexual Integral en Loreto</title>
+  <link rel="icon" type="image/png" href="/images/logo_nexa.png" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              display: ['"Plus Jakarta Sans"', 'sans-serif'],
-              sans: ['"DM Sans"', 'sans-serif'],
+  <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            olive: {
+              50: '#F4F6EE',
+              100: '#E5EBD6',
+              200: '#CBD7AE',
+              500: '#6B8E23',
+              600: '#556B2F',
+              700: '#435524',
+              800: '#33411C',
+              900: '#262B1D',
+              950: '#1A2111',
             },
-            colors: {
-              olive: {
-                50: '#F4F6EE',
-                100: '#E5EBD6',
-                200: '#CBD7AE',
-                500: '#6B8E23',
-                600: '#556B2F',
-                700: '#435524',
-                800: '#33411C',
-                900: '#262B1D',
-                950: '#1A2111',
-              },
-              beige: {
-                50: '#FAF8F5',
-                100: '#F5F2EA',
-                200: '#EAE4D3',
-                300: '#DDD4BC',
-              },
-              plum: {
-                50: '#F4F0FA',
-                100: '#E6DDF7',
-                200: '#D1C4E9',
-                500: '#7E57C2',
-                600: '#5E35B1',
-                700: '#4527A0',
-                800: '#311B92',
-              },
-              apricot: {
-                100: '#FFF0D6',
-                200: '#FFE0B2',
-                300: '#FFCC80',
-                400: '#FFB74D',
-                500: '#FFA726',
-                600: '#F57C00',
-              }
+            beige: {
+              50: '#FAF8F5',
+              100: '#F5F2EA',
+              200: '#EAE4D3',
+              300: '#DDD4BC',
             },
-            boxShadow: {
-              'soft': '0 10px 30px -5px rgba(85, 107, 47, 0.08)',
-              'card': '0 12px 32px -4px rgba(51, 65, 28, 0.07)',
-              'glow': '0 8px 24px -4px rgba(255, 167, 38, 0.45)',
+            plum: {
+              50: '#F4F0FA',
+              100: '#E6DDF7',
+              200: '#D1C4E9',
+              500: '#7E57C2',
+              600: '#5E35B1',
+              700: '#4527A0',
+              800: '#311B92',
+            },
+            apricot: {
+              100: '#FFF0D6',
+              200: '#FFE0B2',
+              300: '#FFCC80',
+              400: '#FFB74D',
+              500: '#FFA726',
+              600: '#F57C00',
             }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(85, 107, 47, 0.08)',
+            'card': '0 12px 32px -4px rgba(51, 65, 28, 0.07)',
+            'glow': '0 8px 24px -4px rgba(255, 167, 38, 0.45)',
           }
         }
       }
-    </script>
+    }
+  </script>
 
-    <style>
-      body {
-        background-color: #FAF8F5;
-        color: #262B1D;
-        overflow-x: hidden;
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #262B1D;
+      overflow-x: hidden;
+    }
+
+    .view-transition {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
       }
 
-      .view-transition {
-        animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px);
       }
 
-      @keyframes fadeSlideUp {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      50% {
+        transform: translateY(-8px);
       }
+    }
 
-      @keyframes floatSlow {
-        0%, 100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
 
-      .animate-float {
-        animation: floatSlow 5s ease-in-out infinite;
-      }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
 
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
+    ::-webkit-scrollbar-track {
+      background: #F5F2EA;
+    }
 
-      ::-webkit-scrollbar-track {
-        background: #F5F2EA;
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD7AE;
+      border-radius: 9999px;
+    }
 
-      ::-webkit-scrollbar-thumb {
-        background: #CBD7AE;
-        border-radius: 9999px;
-      }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #556B2F;
+    }
+  </style>
+</head>
 
-      ::-webkit-scrollbar-thumb:hover {
-        background: #556B2F;
-      }
-    </style>
-  </head>
-  <body class="font-sans antialiased selection:bg-plum-200 selection:text-plum-700 min-h-screen flex flex-col bg-beige-50">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<body
+  class="font-sans antialiased selection:bg-plum-200 selection:text-plum-700 min-h-screen flex flex-col bg-beige-50">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
