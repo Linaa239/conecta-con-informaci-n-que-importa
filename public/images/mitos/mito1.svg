@@ -1,12 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
-  <rect width="320" height="240" rx="24" fill="#FFF0D6"/>
-  <circle cx="160" cy="120" r="88" fill="#FFE0B2" opacity="0.65"/>
-  <!-- Calendar / First time badge -->
-  <rect x="78" y="55" width="130" height="125" rx="18" fill="#FFFFFF" stroke="#556B2F" stroke-width="4"/>
-  <rect x="78" y="55" width="130" height="34" rx="14" fill="#556B2F"/>
-  <text x="143" y="77" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1RA VEZ</text>
-  <text x="143" y="142" font-family="sans-serif" font-size="44" font-weight="800" fill="#33411C" text-anchor="middle">1</text>
-  <!-- Protective Shield -->
-  <path d="M210 105 L248 118 V152 C248 175 230 192 210 200 C190 192 172 175 172 152 V118 Z" fill="#5E35B1" stroke="#FFFFFF" stroke-width="4"/>
-  <path d="M197 152 L206 161 L224 141" stroke="#FFB74D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none">
+  <rect width="360" height="260" fill="#FFF0D6"/>
+  <circle cx="180" cy="130" r="95" fill="#FFE0B2" opacity="0.65"/>
+  <!-- Calendar card -->
+  <rect x="95" y="62" width="130" height="135" rx="18" fill="#FFFFFF" stroke="#556B2F" stroke-width="4"/>
+  <rect x="95" y="62" width="130" height="36" rx="14" fill="#556B2F"/>
+  <circle cx="130" cy="60" r="6" fill="#FFB74D"/>
+  <circle cx="190" cy="60" r="6" fill="#FFB74D"/>
+  <text x="160" y="86" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DÍA 1</text>
+  <!-- Calendar grid dots -->
+  <circle cx="125" cy="122" r="7" fill="#E5EBD6"/>
+  <circle cx="160" cy="122" r="7" fill="#E5EBD6"/>
+  <circle cx="195" cy="122" r="7" fill="#E5EBD6"/>
+  <circle cx="125" cy="152" r="7" fill="#E5EBD6"/>
+  <circle cx="160" cy="152" r="9" fill="#F57C00"/>
+  <circle cx="195" cy="152" r="7" fill="#E5EBD6"/>
+  <!-- Protective shield badge -->
+  <path d="M240 105 L285 120 V155 C285 182 240 202 240 202 C240 202 195 182 195 155 V120 L240 105 Z" fill="#5E35B1" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M225 152 L236 163 L258 140" stroke="#FFB74D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

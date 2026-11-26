@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
-  <rect width="320" height="240" rx="24" fill="#F4F6EE"/>
-  <circle cx="160" cy="120" r="88" fill="#E5EBD6" opacity="0.8"/>
-  <!-- Two figures supporting a shared heart/shield -->
-  <circle cx="105" cy="95" r="22" fill="#7E57C2"/>
-  <path d="M72 172 C72 142 90 128 105 128 C120 128 138 142 138 172" fill="#D1C4E9" stroke="#5E35B1" stroke-width="3.5"/>
-  <circle cx="215" cy="95" r="22" fill="#556B2F"/>
-  <path d="M182 172 C182 142 200 128 215 128 C230 128 248 142 248 172" fill="#CBD7AE" stroke="#556B2F" stroke-width="3.5"/>
-  <!-- Shared Heart Shield in center -->
-  <path d="M160 95 L186 105 V132 C186 150 174 164 160 170 C146 164 134 150 134 132 V105 Z" fill="#FFB74D" stroke="#FFFFFF" stroke-width="3.5"/>
-  <path d="M151 132 L157 138 L170 124" stroke="#33411C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none">
+  <rect width="360" height="260" fill="#F4F6EE"/>
+  <circle cx="180" cy="130" r="95" fill="#E5EBD6" opacity="0.85"/>
+  <!-- Two figures side by side -->
+  <circle cx="135" cy="95" r="24" fill="#7E57C2"/>
+  <path d="M98 185 C98 145 114 128 135 128 C156 128 172 145 172 185 Z" fill="#D1C4E9" stroke="#5E35B1" stroke-width="3.5"/>
+  <circle cx="225" cy="95" r="24" fill="#556B2F"/>
+  <path d="M188 185 C188 145 204 128 225 128 C246 128 262 145 262 185 Z" fill="#CBD7AE" stroke="#435524" stroke-width="3.5"/>
+  <!-- Shared Heart in the middle -->
+  <path d="M180 120 C172 108 156 112 156 126 C156 142 180 156 180 156 C180 156 204 142 204 126 C204 112 188 108 180 120 Z" fill="#FFB74D" stroke="#FFFFFF" stroke-width="3"/>
 </svg>

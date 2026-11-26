@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
-  <rect width="320" height="240" rx="24" fill="#F4F0FA"/>
-  <circle cx="160" cy="120" r="88" fill="#E6DDF7" opacity="0.7"/>
-  <!-- Open Book -->
-  <path d="M68 155 C68 155 110 140 160 155 C210 140 252 155 252 155 V185 C252 185 210 170 160 185 C110 170 68 185 68 185 Z" fill="#FFFFFF" stroke="#5E35B1" stroke-width="4"/>
-  <line x1="160" y1="155" x2="160" y2="185" stroke="#5E35B1" stroke-width="3"/>
-  <!-- Speech Bubbles & Lightbulb -->
-  <rect x="75" y="65" width="95" height="52" rx="16" fill="#556B2F"/>
-  <circle cx="102" cy="91" r="4" fill="#FFFFFF"/>
-  <circle cx="122" cy="91" r="4" fill="#FFFFFF"/>
-  <circle cx="142" cy="91" r="4" fill="#FFFFFF"/>
-  <circle cx="215" cy="95" r="32" fill="#FFB74D" stroke="#FFFFFF" stroke-width="4"/>
-  <path d="M215 77 V95 L226 102" stroke="#33411C" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none">
+  <rect width="360" height="260" fill="#E5EBD6"/>
+  <circle cx="180" cy="130" r="95" fill="#F4F6EE" opacity="0.85"/>
+  <!-- Open educational book -->
+  <path d="M75 178 C75 178 130 165 180 185 C230 165 285 178 285 178 V88 C285 88 230 75 180 95 C130 75 75 88 75 88 V178 Z" fill="#FFFFFF" stroke="#435524" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="180" y1="95" x2="180" y2="185" stroke="#CBD7AE" stroke-width="4"/>
+  <!-- Text lines on book -->
+  <line x1="98" y1="114" x2="158" y2="114" stroke="#5E35B1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="98" y1="132" x2="152" y2="132" stroke="#CBD7AE" stroke-width="4" stroke-linecap="round"/>
+  <line x1="98" y1="150" x2="145" y2="150" stroke="#CBD7AE" stroke-width="4" stroke-linecap="round"/>
+  <line x1="202" y1="114" x2="262" y2="114" stroke="#556B2F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="202" y1="132" x2="255" y2="132" stroke="#CBD7AE" stroke-width="4" stroke-linecap="round"/>
+  <line x1="202" y1="150" x2="245" y2="150" stroke="#CBD7AE" stroke-width="4" stroke-linecap="round"/>
+  <!-- Lightbulb / Clarity icon above -->
+  <circle cx="180" cy="60" r="24" fill="#FFB74D" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M172 60 L178 66 L190 54" stroke="#33411C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

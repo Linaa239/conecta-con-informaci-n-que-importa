@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#F4F0FA"/>
+  <circle cx="200" cy="110" r="85" fill="#E6DDF7" opacity="0.8"/>
+  <!-- Speech bubbles representing respectful dialogue -->
+  <rect x="75" y="45" width="130" height="65" rx="18" fill="#FFFFFF" stroke="#5E35B1" stroke-width="3.5"/>
+  <path d="M110 110 L98 128 L128 110" fill="#FFFFFF" stroke="#5E35B1" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="98" y1="68" x2="178" y2="68" stroke="#5E35B1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="98" y1="84" x2="155" y2="84" stroke="#CBD7AE" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="195" y="100" width="130" height="65" rx="18" fill="#556B2F"/>
+  <path d="M275 165 L292 182 L260 165" fill="#556B2F"/>
+  <text x="260" y="138" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">RESPETO ✓</text>
+</svg>
