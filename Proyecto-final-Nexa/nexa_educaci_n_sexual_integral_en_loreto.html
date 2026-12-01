@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXA | Educación Sexual Integral en Loreto</title>
+  <link rel="icon" type="image/png" href="images/logo_nexa.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            olive: {
+              50: '#F4F6EE',
+              100: '#E5EBD6',
+              200: '#CBD7AE',
+              500: '#6B8E23',
+              600: '#556B2F',
+              700: '#435524',
+              800: '#33411C',
+            },
+            beige: {
+              50: '#FAF8F5',
+              100: '#F5F2EA',
+              200: '#EAE4D3',
+              300: '#DDD4BC',
+            },
+            plum: {
+              50: '#F4F0FA',
+              100: '#E6DDF7',
+              200: '#D1C4E9',
+              500: '#7E57C2',
+              600: '#5E35B1',
+              700: '#4527A0',
+            },
+            apricot: {
+              100: '#FFF0D6',
+              200: '#FFE0B2',
+              300: '#FFCC80',
+              400: '#FFB74D',
+              500: '#FFA726',
+              600: '#F57C00',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(85, 107, 47, 0.08)',
+            'card': '0 12px 32px -4px rgba(51, 65, 28, 0.07)',
+            'glow': '0 8px 24px -4px rgba(255, 167, 38, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #262B1D;
+      overflow-x: hidden;
+    }
+
+    .view-transition {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F5F2EA;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #CBD7AE;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #556B2F;
+    }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 1.2s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-plum-200 selection:text-plum-700">
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       VISTA 1: AUTENTICACIÓN (INICIO DE SESIÓN / REGISTRO)
+       ===================================================================== -->
+  <section id="auth-view"
+    class="hidden min-h-screen flex flex-col justify-between bg-beige-50 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-olive-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 bg-plum-200/50 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 left-1/3 w-96 h-96 bg-apricot-200/40 rounded-full blur-3xl pointer-events-none">
+    </div>
+
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-5 flex items-center justify-between relative z-10">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="enterMainApp()">
+        <img src="images/logo_nexa.png" alt="Logo NEXA"
+          class="w-11 h-11 rounded-2xl object-cover shadow-sm ring-2 ring-olive-200 hover:ring-plum-400 transition" />
+        <span class="font-display font-extrabold text-2xl tracking-tight text-olive-700">NEXA <span
+            class="text-xs font-semibold px-2 py-0.5 rounded-full bg-olive-100 text-olive-800">Loreto</span></span>
+      </div>
+
+      <button onclick="enterMainApp()"
+        class="px-5 py-2.5 rounded-full bg-beige-200/90 hover:bg-beige-300 text-olive-800 font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Volver a la plataforma</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-6 relative z-10">
+      <div
+        class="w-full max-w-5xl bg-white/90 backdrop-blur-md rounded-[2rem] shadow-card border border-beige-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <div
+          class="lg:col-span-5 bg-cover bg-center text-beige-50 p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+          style="background-image: linear-gradient(135deg, rgba(51, 65, 28, 0.92), rgba(94, 53, 177, 0.90)), url('images/portada_bg.jpg');">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-apricot-400/20 rounded-full -mr-16 -mt-16"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 bg-plum-200/15 rounded-full -ml-20 -mb-20"></div>
+
+          <div class="relative z-10">
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-apricot-200 text-xs font-semibold tracking-wide uppercase mb-5">
+              <span class="w-2 h-2 rounded-full bg-apricot-400"></span>
+              Conexión, Información y Oportunidades
+            </span>
+            <h1 id="auth-hero-title" class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-4">
+              NEXA Loreto: Educación Sexual Integral
+            </h1>
+            <p id="auth-hero-desc" class="text-beige-100/90 text-sm sm:text-base leading-relaxed">
+              Un espacio seguro y confidencial impulsado para adolescentes, familias y voluntarios de nuestra región
+              frente al reto del embarazo adolescente.
+            </p>
+          </div>
+
+          <div class="my-8 flex justify-center relative z-10 animate-float">
+            <svg class="w-60 h-48" viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 128C22 95 45 42 92 28C139 14 218 22 242 68C266 114 238 178 184 192C130 206 66 161 44 128Z"
+                fill="#FAF8F5" fill-opacity="0.12" />
+              <rect x="34" y="45" width="115" height="72" rx="16" fill="#FAF8F5" />
+              <circle cx="58" cy="70" r="10" fill="#D1C4E9" />
+              <path d="M54 70L57 73L63 67" stroke="#5E35B1" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <rect x="76" y="64" width="56" height="6" rx="3" fill="#556B2F" />
+              <rect x="76" y="75" width="40" height="5" rx="2.5" fill="#CBD7AE" />
+              <rect x="48" y="92" width="84" height="12" rx="6" fill="#FFE0B2" />
+              <rect x="125" y="102" width="122" height="78" rx="18" fill="#FFB74D" />
+              <circle cx="154" cy="132" r="14" fill="#FAF8F5" />
+              <path
+                d="M154 126C151 126 149 128.5 149 131C149 135.5 154 139 154 139C154 139 159 135.5 159 131C159 128.5 157 126 154 126Z"
+                fill="#7E57C2" />
+              <rect x="176" y="124" width="54" height="7" rx="3.5" fill="#33411C" />
+              <rect x="176" y="136" width="38" height="6" rx="3" fill="#FAF8F5" fill-opacity="0.8" />
+              <rect x="142" y="156" width="88" height="10" rx="5" fill="#FAF8F5" fill-opacity="0.9" />
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-beige-200 relative z-10">
+            <svg class="w-5 h-5 text-apricot-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Información respaldada por INEI y GERESA Loreto</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white">
+          <div class="grid grid-cols-2 gap-3 p-1.5 bg-beige-100 rounded-2xl mb-7">
+            <button id="tab-btn-login" onclick="switchAuthTab('login')"
+              class="py-3 px-4 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-plum-200 text-plum-700 shadow-sm">
+              Iniciar sesión
+            </button>
+            <button id="tab-btn-register" onclick="switchAuthTab('register')"
+              class="py-3 px-4 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-olive-700 hover:bg-beige-200/60">
+              Registrarme
+            </button>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4 view-transition">
+            <div>
+              <label class="block text-sm font-semibold text-olive-800 mb-1.5">Correo electrónico</label>
+              <input type="email" id="login-email" required placeholder="tu.correo@ejemplo.com"
+                class="w-full px-4 py-3.5 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="block text-sm font-semibold text-olive-800">Contraseña</label>
+                <button type="button"
+                  onclick="showToast('Enlace de recuperación simulado enviado a tu correo.', 'plum')"
+                  class="text-xs font-semibold text-plum-600 hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </button>
+              </div>
+              <input type="password" id="login-password" required placeholder="••••••••"
+                class="w-full px-4 py-3.5 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div class="pt-2">
+              <button type="submit"
+                class="w-full py-4 px-6 rounded-2xl bg-apricot-400 hover:bg-apricot-500 active:scale-[0.99] text-olive-800 font-display font-extrabold text-base shadow-glow transition cursor-pointer">
+                Iniciar sesión y entrar
+              </button>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-olive-700">
+              <button type="button" onclick="quickDemoLogin()"
+                class="text-olive-600 font-semibold hover:text-olive-800 underline">
+                Acceso rápido cuenta demo
+              </button>
+              <p>
+                ¿Aún no tienes cuenta?
+                <button type="button" onclick="switchAuthTab('register')"
+                  class="font-bold text-plum-600 hover:underline">Regístrate aquí</button>
+              </p>
+            </div>
+          </form>
+
+          <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 hidden view-transition">
+            <div>
+              <input type="text" id="reg-name" required placeholder="Nombre y apellido"
+                class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="number" id="reg-age" min="10" max="99" required placeholder="Edad"
+                class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+              <input type="text" id="reg-city" required value="Loreto" placeholder="Provincia / ciudad"
+                class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div>
+              <input type="email" id="reg-email" required placeholder="Correo electrónico"
+                class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div>
+              <input type="password" id="reg-password" required placeholder="Contraseña"
+                class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none transition text-olive-800" />
+            </div>
+
+            <div class="pt-1">
+              <label class="block text-sm font-bold text-olive-800 mb-2">Soy:</label>
+              <div class="grid grid-cols-3 gap-2.5" id="role-selector">
+                <button type="button" data-role="Adolescente" onclick="selectRole('Adolescente')"
+                  class="role-pill py-2.5 px-3 rounded-full text-xs sm:text-sm font-bold border transition bg-plum-200 border-plum-500 text-plum-700">
+                  Adolescente
+                </button>
+                <button type="button" data-role="Familia" onclick="selectRole('Familia')"
+                  class="role-pill py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium border border-beige-300 bg-white text-olive-700 hover:bg-beige-100 transition">
+                  Familia
+                </button>
+                <button type="button" data-role="Voluntario/a" onclick="selectRole('Voluntario/a')"
+                  class="role-pill py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium border border-beige-300 bg-white text-olive-700 hover:bg-beige-100 transition">
+                  Voluntario/a
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+              <input type="checkbox" id="reg-terms" required class="w-4 h-4 rounded accent-plum-600 cursor-pointer" />
+              <span class="text-xs sm:text-sm text-olive-700">Acepto los términos y la política de privacidad de
+                NEXA</span>
+            </label>
+
+            <div class="pt-1">
+              <button type="submit"
+                class="w-full py-3.5 px-6 rounded-2xl bg-apricot-400 hover:bg-apricot-500 active:scale-[0.99] text-olive-800 font-display font-extrabold text-base shadow-glow transition cursor-pointer">
+                Crear cuenta
+              </button>
+            </div>
+
+            <p class="text-center text-sm text-olive-700 pt-1">
+              ¿Ya tienes cuenta?
+              <button type="button" onclick="switchAuthTab('login')"
+                class="font-bold text-plum-600 hover:underline">Inicia sesión</button>
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-4 text-center text-xs text-olive-600/80 relative z-10">
+      NEXA Loreto • Conectando jóvenes, información y oportunidades
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       VISTA 2: APLICACIÓN PRINCIPAL (CON NAVEGACIÓN Y BLOQUES INTEGRADOS)
+       ===================================================================== -->
+  <div id="main-app-view" class="min-h-screen flex flex-col bg-beige-50">
+
+    <header class="sticky top-0 z-40 bg-beige-50/90 backdrop-blur-md border-b border-beige-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+        <button onclick="switchMainTab('inicio')" class="flex items-center gap-3 focus:outline-none group">
+          <img src="images/logo_nexa.png" alt="Logo NEXA"
+            class="w-11 h-11 rounded-2xl object-cover shadow-sm ring-2 ring-olive-200 group-hover:ring-plum-400 transition" />
+          <span class="font-display font-extrabold text-2xl tracking-tight text-olive-800">NEXA <span
+              class="text-xs font-semibold px-2 py-0.5 rounded-full bg-olive-100 text-olive-800">Loreto</span></span>
+        </button>
+
+        <nav
+          class="hidden lg:flex items-center gap-1 bg-beige-100 p-1.5 rounded-full border border-beige-200 text-xs xl:text-sm">
+          <button onclick="switchMainTab('inicio')" data-tab="inicio"
+            class="nav-tab px-3.5 py-2 rounded-full font-bold transition bg-olive-600 text-white shadow-sm">Inicio</button>
+          <button onclick="switchMainTab('esi')" data-tab="esi"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">¿Qué
+            es la ESI?</button>
+          <button onclick="switchMainTab('familias')" data-tab="familias"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">Familias</button>
+          <button onclick="switchMainTab('metodos')" data-tab="metodos"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">Métodos
+            e ITS</button>
+          <button onclick="switchMainTab('recursos')" data-tab="recursos"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">Mitos
+            y Juegos</button>
+          <button onclick="switchMainTab('testimonios')" data-tab="testimonios"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">Testimonios</button>
+          <button onclick="switchMainTab('contacto')" data-tab="contacto"
+            class="nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition">Contacto</button>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="handleHeaderAccountClick()" id="header-account-btn"
+            class="px-4 py-2.5 rounded-full bg-plum-100 hover:bg-plum-200 text-plum-700 font-display font-bold text-sm transition flex items-center gap-2 border border-plum-200 cursor-pointer shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-plum-500 text-white text-xs flex items-center justify-center font-bold"
+              id="user-avatar-initial">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </span>
+            <span id="header-account-label">Iniciar sesión</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl bg-beige-100 text-olive-800 hover:bg-beige-200" aria-label="Menú">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden bg-beige-50 border-b border-beige-200 px-4 py-4 space-y-2">
+        <button onclick="switchMainTab('inicio'); toggleMobileMenu()" data-tab="inicio"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-bold bg-olive-600 text-white">Inicio</button>
+        <button onclick="switchMainTab('esi'); toggleMobileMenu()" data-tab="esi"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">¿Qué
+          es la ESI?</button>
+        <button onclick="switchMainTab('familias'); toggleMobileMenu()" data-tab="familias"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">Familias</button>
+        <button onclick="switchMainTab('metodos'); toggleMobileMenu()" data-tab="metodos"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">Métodos
+          e ITS</button>
+        <button onclick="switchMainTab('recursos'); toggleMobileMenu()" data-tab="recursos"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">Mitos
+          y Juegos</button>
+        <button onclick="switchMainTab('testimonios'); toggleMobileMenu()" data-tab="testimonios"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">Testimonios</button>
+        <button onclick="switchMainTab('contacto'); toggleMobileMenu()" data-tab="contacto"
+          class="nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100">Contacto</button>
+        <div class="pt-2 border-t border-beige-200">
+          <button onclick="handleHeaderAccountClick(); toggleMobileMenu()"
+            class="w-full py-3 px-4 rounded-xl bg-plum-100 hover:bg-plum-200 text-plum-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span id="mobile-account-label">Iniciar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ===============================================================
+           PESTAÑA 1: INICIO (Muestra resumen y todo el contenido de forma fluida)
+           =============================================================== -->
+      <div id="tab-content-inicio" class="tab-panel view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 space-y-16">
+
+          <!-- Hero con Enfoque Loreto -->
+          <div
+            class="rounded-[2.5rem] p-7 sm:p-12 lg:p-16 border border-olive-900/10 relative overflow-hidden shadow-soft bg-cover bg-center"
+            style="background-image: linear-gradient(135deg, rgba(30, 42, 18, 0.88) 0%, rgba(51, 65, 28, 0.82) 50%, rgba(94, 53, 177, 0.78) 100%), url('images/portada_bg.jpg');">
+            <div
+              class="absolute -top-20 -right-20 w-80 h-80 bg-apricot-400/20 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+              class="absolute -bottom-24 left-1/3 w-72 h-72 bg-plum-400/20 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+              <div class="lg:col-span-7 space-y-6">
+                <div
+                  class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-beige-100 font-semibold text-xs sm:text-sm border border-white/20">
+                  <span class="w-2.5 h-2.5 rounded-full bg-apricot-400"></span>
+                  Conexión • Información • Oportunidades en Loreto
+                </div>
+
+                <h1
+                  class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight">
+                  Conecta con <span class="text-apricot-300">información</span> que <span
+                    class="text-white underline decoration-apricot-400 decoration-4 underline-offset-4">importa</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-beige-100/90 max-w-xl leading-relaxed">
+                  Educación Sexual Integral para adolescentes de 12 a 19 años en Loreto: información clara, confiable y
+                  sin tabúes, respaldada por INEI y GERESA.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button onclick="switchMainTab('esi')"
+                    class="px-7 py-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 active:scale-[0.98] text-olive-950 font-display font-extrabold text-base shadow-glow transition cursor-pointer">
+                    Explorar Problemática y ESI
+                  </button>
+                  <button onclick="switchMainTab('testimonios')"
+                    class="px-7 py-4 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 active:scale-[0.98] text-white font-display font-bold text-base shadow-sm transition cursor-pointer flex items-center gap-2">
+                    <span>Ver Testimonios</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex justify-center">
+                <div
+                  class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-[2rem] p-6 border border-white/50 shadow-2xl animate-float space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-apricot-100 text-apricot-700 font-bold text-xs">Dato Clave
+                      Regional</span>
+                    <span class="text-xs font-semibold text-olive-700">INEI & GERESA Loreto</span>
+                  </div>
+                  <div class="bg-olive-50 rounded-2xl p-4 border border-olive-200">
+                    <span class="block font-display font-extrabold text-3xl text-olive-800">24.78%</span>
+                    <p class="text-xs text-olive-700 mt-1">Porcentaje de nacimientos por embarazo adolescente en Loreto
+                      (Proyección 2026), ocupando el 1er lugar nacional.</p>
+                  </div>
+                  <p class="text-xs text-olive-700/80">Nuestra misión es reducir esta cifra a través de educación sin
+                    tabúes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Misión y Visión de NEXA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-beige-200 shadow-card space-y-3">
+              <h2 class="font-display font-extrabold text-2xl text-olive-800">Nuestra Misión</h2>
+              <p class="text-olive-700 leading-relaxed text-sm sm:text-base">
+                Brindar a los adolescentes de Loreto un acceso libre, seguro y sin prejuicios a la Educación Sexual
+                Integral, rompiendo tabúes familiares y escolares mediante contenidos respaldados por instituciones
+                oficiales para fomentar el autocuidado y la toma de decisiones informadas.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-beige-200 shadow-card space-y-3">
+              <h2 class="font-display font-extrabold text-2xl text-olive-800">Nuestra Visión</h2>
+              <p class="text-olive-700 leading-relaxed text-sm sm:text-base">
+                Convertirnos en la plataforma líder de bienestar y prevención en la Amazonía peruana, logrando reducir
+                significativamente las tasas de embarazo adolescente y promoviendo una generación informada, respetuosa
+                y dueña de su futuro.
+              </p>
+            </div>
+          </div>
+
+          <!-- Resumen de Bloques para Acceso Rápido desde Inicio -->
+          <div class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2 class="font-display font-extrabold text-3xl text-olive-800">Explora todos los contenidos de NEXA</h2>
+              <p class="text-olive-700 text-sm mt-1">Cada sección está diseñada para conectar a jóvenes y familias con
+                la información que necesitan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div onclick="switchMainTab('esi')"
+                class="group bg-white hover:bg-olive-50/80 rounded-3xl p-7 border border-beige-200 hover:border-olive-300 shadow-card transition-all cursor-pointer flex flex-col justify-between">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-olive-100 text-olive-600 flex items-center justify-center mb-4">
+                    📖</div>
+                  <h3 class="font-display font-extrabold text-xl text-olive-800 mb-2">¿Qué es la ESI y Loreto?</h3>
+                  <p class="text-olive-700/80 text-sm">Definición, marco legal, causas, consecuencias y estadísticas
+                    oficiales de nuestra región.</p>
+                </div>
+                <div class="mt-6 text-sm font-bold text-olive-600 group-hover:translate-x-1 transition-transform">Ver
+                  bloque →</div>
+              </div>
+
+              <div onclick="switchMainTab('familias')"
+                class="group bg-white hover:bg-plum-50/80 rounded-3xl p-7 border border-beige-200 hover:border-plum-300 shadow-card transition-all cursor-pointer flex flex-col justify-between">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-plum-100 text-plum-600 flex items-center justify-center mb-4">
+                    👨‍👩‍👧‍👦</div>
+                  <h3 class="font-display font-extrabold text-xl text-olive-800 mb-2">Familias sin Tabúes</h3>
+                  <p class="text-olive-700/80 text-sm">Guía especial para padres que viven en el pasado, derribando
+                    mitos y mejorando el diálogo en casa.</p>
+                </div>
+                <div class="mt-6 text-sm font-bold text-plum-600 group-hover:translate-x-1 transition-transform">Ver
+                  bloque →</div>
+              </div>
+
+              <div onclick="switchMainTab('metodos')"
+                class="group bg-white hover:bg-apricot-100/50 rounded-3xl p-7 border border-beige-200 hover:border-apricot-300 shadow-card transition-all cursor-pointer flex flex-col justify-between">
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-apricot-100 text-apricot-600 flex items-center justify-center mb-4">
+                    🛡️</div>
+                  <h3 class="font-display font-extrabold text-xl text-olive-800 mb-2">Métodos y Prevención ITS</h3>
+                  <p class="text-olive-700/80 text-sm">Anticonceptivos, prevención y explicación clara sobre las
+                    infecciones de transmisión sexual.</p>
+                </div>
+                <div class="mt-6 text-sm font-bold text-apricot-600 group-hover:translate-x-1 transition-transform">Ver
+                  bloque →</div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 2: ¿QUÉ ES LA ESI? (Contexto Loreto, INEI, GERESA, Estadísticas)
+           =============================================================== -->
+      <div id="tab-content-esi" class="tab-panel hidden view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-plum-100 text-plum-700 font-bold text-xs uppercase tracking-wider">
+              Problemática y Realidad Regional
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
+              ¿Por qué la ESI es una necesidad en Loreto?
+            </h1>
+            <p class="text-lg text-olive-700/90">
+              Información oficial afirmada y respaldada por el INEI y la GERESA Loreto.
+            </p>
+          </div>
+
+          <!-- Bloque Contexto Loreto -->
+          <div class="bg-white rounded-[2rem] p-7 sm:p-10 border border-beige-200 shadow-card space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <h2 class="font-display font-extrabold text-2xl text-olive-800">Loreto: Primer lugar en embarazo
+                  adolescente</h2>
+                <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
+                  En nuestra región, el acceso limitado a la información y la persistencia de tabúes en familias y
+                  colegios generan una de las problemáticas sociales más graves. Según reportes periódicos y encuestas
+                  nacionales del <strong>INEI</strong> y la <strong>Gerencia Regional de Salud (GERESA) Loreto</strong>,
+                  el porcentaje de embarazos en adolescentes alcanza un alarmante <strong>24,78% del total de
+                    nacimientos</strong>.
+                </p>
+                <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
+                  Esta realidad no solo trunca proyectos de vida y estudios, sino que evidencia la urgencia de abrir
+                  espacios seguros donde los jóvenes obtengan orientación clara, científica y sin juicios.
+                </p>
+              </div>
+
+              <div class="lg:col-span-5 bg-olive-50 rounded-3xl p-6 border border-olive-200 text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-olive-600">Proyección Oficial 2026</span>
+                <div class="font-display font-extrabold text-5xl text-olive-800">24.78%</div>
+                <p class="text-xs text-olive-700">De nacimientos en Loreto provienen de madres adolescentes. ¡Juntos
+                  podemos reducir este porcentaje!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Definición ESI y Ejes -->
+          <div class="bg-beige-100 rounded-[2rem] p-7 sm:p-10 border border-beige-200 space-y-6">
+            <h2 class="font-display font-extrabold text-2xl text-olive-800">¿Qué es la Educación Sexual Integral (ESI)?
+            </h2>
+            <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
+              La ESI es un enfoque pedagógico y de salud que articula aspectos biológicos, psicológicos, sociales,
+              afectivos y éticos. Está dirigida a niños, niñas y adolescentes de 12 a 19 años para que reconozcan sus
+              derechos, valoren su cuerpo, practiquen el respeto mutuo y prevengan situaciones de riesgo.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              <div class="bg-white rounded-3xl p-6 border border-beige-200 shadow-sm">
+                <div
+                  class="w-10 h-10 rounded-xl bg-olive-100 text-olive-700 flex items-center justify-center font-bold mb-3">
+                  1</div>
+                <h3 class="font-display font-bold text-lg text-olive-800 mb-1">Cuidado del Cuerpo</h3>
+                <p class="text-xs text-olive-700">Conocer los cambios físicos y biológicos con naturalidad y
+                  responsabilidad.</p>
+              </div>
+              <div class="bg-white rounded-3xl p-6 border border-beige-200 shadow-sm">
+                <div
+                  class="w-10 h-10 rounded-xl bg-plum-100 text-plum-700 flex items-center justify-center font-bold mb-3">
+                  2</div>
+                <h3 class="font-display font-bold text-lg text-olive-800 mb-1">Afectividad y Respeto</h3>
+                <p class="text-xs text-olive-700">Establecer vínculos saludables basados en el consentimiento y la
+                  empatía.</p>
+              </div>
+              <div class="bg-white rounded-3xl p-6 border border-beige-200 shadow-sm">
+                <div
+                  class="w-10 h-10 rounded-xl bg-apricot-100 text-apricot-600 flex items-center justify-center font-bold mb-3">
+                  3</div>
+                <h3 class="font-display font-bold text-lg text-olive-800 mb-1">Derechos y Ciudadanía</h3>
+                <p class="text-xs text-olive-700">Ejercer el derecho a recibir información veraz y atención médica
+                  confidencial.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Causas y Consecuencias -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div class="bg-olive-600 text-beige-50 rounded-[2rem] p-7 sm:p-9 shadow-card space-y-4">
+              <h3 class="font-display font-extrabold text-2xl">Causas en nuestra región</h3>
+              <ul class="space-y-3 text-sm text-beige-100/90 list-disc list-inside">
+                <li><strong>Falta de información accesible:</strong> Escasa difusión de programas de ESI en zonas
+                  urbanas y rurales de Loreto.</li>
+                <li><strong>Tabús y silencio familiar:</strong> Temor de los padres a hablar de sexualidad por
+                  prejuicios generacionales.</li>
+                <li><strong>Acceso limitado a servicios:</strong> Desconocimiento de centros de salud diferenciados para
+                  adolescentes.</li>
+              </ul>
+            </div>
+
+            <div class="bg-plum-600 text-white rounded-[2rem] p-7 sm:p-9 shadow-card space-y-4">
+              <h3 class="font-display font-extrabold text-2xl">Consecuencias</h3>
+              <ul class="space-y-3 text-sm text-plum-100 list-disc list-inside">
+                <li><strong>Embarazos no planificados:</strong> Interrupción de estudios secundarios y limitaciones
+                  laborales.</li>
+                <li><strong>Infecciones de transmisión sexual (ITS):</strong> Exposición a riesgos por desconocimiento
+                  de métodos de barrera.</li>
+                <li><strong>Impacto emocional:</strong> Ansiedad, presión social y dificultad para poner límites en
+                  relaciones afectivas.</li>
+              </ul>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 3: PARA FAMILIAS (Padres que viven en el pasado)
+           =============================================================== -->
+      <div id="tab-content-familias" class="tab-panel hidden view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-10">
+
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-apricot-100 text-apricot-600 font-bold text-xs uppercase tracking-wider">
+              Espacio para Madres, Padres y Tutores
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
+              Familias sin Tabúes: Superando el Pasado
+            </h1>
+            <p class="text-lg text-olive-700/90">
+              Guía para acompañar a tus hijos adolescentes en Loreto con empatía, diálogo abierto y sin prejuicios.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-[2rem] p-7 sm:p-10 border border-beige-200 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <h2 class="font-display font-extrabold text-2xl text-olive-800">¿Por qué algunos padres viven en el
+                pasado?</h2>
+              <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
+                Muchos adultos crecieron bajo la idea de que hablar de sexualidad era "prohibido" o generaba mal
+                comportamiento. Sin embargo, hoy sabemos por la ciencia y la experiencia en Loreto que <strong>el
+                  silencio no previene, el silencio desprotege</strong>.
+              </p>
+              <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
+                Cuando en casa se abren canales de comunicación sinceros, los adolescentes acuden a sus padres ante
+                cualquier duda en lugar de buscar respuestas peligrosas en fuentes no confiables.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 bg-beige-100 rounded-3xl p-6 border border-beige-200 space-y-4">
+              <h3 class="font-display font-bold text-xl text-olive-800">Consejos prácticos para la familia:</h3>
+              <div class="space-y-3 text-sm text-olive-700">
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                  <strong>1. Escucha sin juzgar:</strong> Deja que tu hijo/a hable antes de emitir opiniones o regaños.
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                  <strong>2. Normaliza las preguntas:</strong> Responder con naturalidad sobre el cuerpo y los cambios
+                  quita el morbo y da seguridad.
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                  <strong>3. Infórmate junto a ellos:</strong> Utiliza herramientas como NEXA para aprender en equipo.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 4: MÉTODOS Y PREVENCIÓN ITS
+           =============================================================== -->
+      <div id="tab-content-metodos" class="tab-panel hidden view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-10">
+
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 font-bold text-xs uppercase tracking-wider">
+              Salud y Prevención Responsable
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
+              Métodos Anticonceptivos y Prevención de ITS
+            </h1>
+            <p class="text-lg text-olive-700/90">
+              Conoce cómo funcionan los métodos de barrera, hormonales y cómo protegerte de las Infecciones de
+              Transmisión Sexual.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-[2rem] p-7 sm:p-9 border border-beige-200 shadow-card space-y-4">
+              <span class="px-3 py-1 rounded-full bg-olive-100 text-olive-700 font-bold text-xs">Doble Protección</span>
+              <h2 class="font-display font-extrabold text-2xl text-olive-800">Métodos de Barrera (Preservativos)</h2>
+              <p class="text-olive-700 text-sm leading-relaxed">
+                Son los únicos métodos que previenen simultáneamente embarazos no planificados y la transmisión de ITS
+                (como VIH, VPH, sífilis, clamidia). Su uso correcto en cada relación es vital.
+              </p>
+              <div class="bg-beige-100 p-4 rounded-2xl text-xs text-olive-800">
+                <strong>Tip clave:</strong> Nunca uses dos preservativos juntos ni uses lubricantes a base de aceite
+                porque dañan el látex.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-7 sm:p-9 border border-beige-200 shadow-card space-y-4">
+              <span class="px-3 py-1 rounded-full bg-plum-100 text-plum-700 font-bold text-xs">Orientación Médica</span>
+              <h2 class="font-display font-extrabold text-2xl text-olive-800">Anticonceptivos Hormonales y de Larga
+                Duración</h2>
+              <p class="text-olive-700 text-sm leading-relaxed">
+                Pastillas, inyecciones e implantes subdérmicos previenen embarazos con alta eficacia al regular el
+                ciclo, pero <strong>no protegen contra ITS</strong>. Requieren asesoría en un centro de salud amigable.
+              </p>
+              <div class="bg-beige-100 p-4 rounded-2xl text-xs text-olive-800">
+                <strong>Recuerda:</strong> En centros de salud de GERESA Loreto puedes recibir consejería gratuita y
+                confidencial.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque ITS -->
+          <div class="bg-plum-600 text-white rounded-[2rem] p-7 sm:p-10 shadow-card space-y-6">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Infecciones de Transmisión Sexual (ITS)</h2>
+            <p class="text-plum-100 text-sm sm:text-base leading-relaxed">
+              Las ITS son infecciones que se contagian principalmente durante las relaciones sexuales sin protección.
+              Muchas no presentan síntomas al inicio, por lo que los chequeos médicos periódicos son fundamentales para
+              adolescentes sexualmente activos.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="bg-plum-700/80 p-4 rounded-2xl">
+                <strong class="block text-apricot-300 mb-1">VIH / SIDA</strong>
+                <p class="text-xs text-plum-100">Ataca el sistema inmune. Prevenible con preservativo y tratable con
+                  TARGA gratuito.</p>
+              </div>
+              <div class="bg-plum-700/80 p-4 rounded-2xl">
+                <strong class="block text-apricot-300 mb-1">VPH (Papiloma)</strong>
+                <p class="text-xs text-plum-100">Virus muy común. Prevenible mediante vacuna y controles ginecológicos.
+                </p>
+              </div>
+              <div class="bg-plum-700/80 p-4 rounded-2xl">
+                <strong class="block text-apricot-300 mb-1">Sífilis y Clamidia</strong>
+                <p class="text-xs text-plum-100">Infecciones bacterianas curables con tratamiento médico oportuno.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 5: RECURSOS, MITOS Y JUEGOS
+           =============================================================== -->
+      <div id="tab-content-recursos" class="tab-panel hidden view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 font-bold text-xs uppercase tracking-wider">
+              Aprende Jugando y Derriba Tabús
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
+              Detector de Mitos vs. Realidades
+            </h1>
+            <p class="text-lg text-olive-700/90">
+              Pon a prueba tus conocimientos sobre ESI con nuestro quiz interactivo.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-[2rem] p-7 sm:p-10 border border-beige-200 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl text-olive-800">Desafío ESI Loreto</h2>
+                <p class="text-sm text-olive-700">Selecciona si cada afirmación es un Mito o una Realidad.</p>
+              </div>
+              <span id="quiz-score-badge"
+                class="px-4 py-2 rounded-full bg-plum-100 text-plum-700 font-bold text-sm self-start">
+                Aciertos: 0 / 3
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="myths-container">
+              <div class="bg-beige-100 rounded-3xl p-6 border border-beige-200 flex flex-col justify-between"
+                id="myth-card-1">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-plum-600">Afirmación #1</span>
+                  <p class="font-display font-bold text-lg text-olive-800 mt-2 mb-4">
+                    "Hablar de Educación Sexual Integral adelanta el inicio de las relaciones sexuales en adolescentes."
+                  </p>
+                </div>
+                <div id="myth-actions-1" class="grid grid-cols-2 gap-2">
+                  <button onclick="answerMyth(1, 'mito', true)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Mito</button>
+                  <button onclick="answerMyth(1, 'realidad', false)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-olive-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Realidad</button>
+                </div>
+                <div id="myth-feedback-1" class="hidden mt-3 p-3.5 rounded-2xl text-xs leading-relaxed"></div>
+              </div>
+
+              <div class="bg-beige-100 rounded-3xl p-6 border border-beige-200 flex flex-col justify-between"
+                id="myth-card-2">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-plum-600">Afirmación #2</span>
+                  <p class="font-display font-bold text-lg text-olive-800 mt-2 mb-4">
+                    "El consentimiento debe ser libre, entusiasta, claro y puede retirarse en cualquier momento."
+                  </p>
+                </div>
+                <div id="myth-actions-2" class="grid grid-cols-2 gap-2">
+                  <button onclick="answerMyth(2, 'mito', false)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Mito</button>
+                  <button onclick="answerMyth(2, 'realidad', true)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Realidad</button>
+                </div>
+                <div id="myth-feedback-2" class="hidden mt-3 p-3.5 rounded-2xl text-xs leading-relaxed"></div>
+              </div>
+
+              <div class="bg-beige-100 rounded-3xl p-6 border border-beige-200 flex flex-col justify-between"
+                id="myth-card-3">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-plum-600">Afirmación #3</span>
+                  <p class="font-display font-bold text-lg text-olive-800 mt-2 mb-4">
+                    "Usar doble preservativo al mismo tiempo brinda el doble de protección."
+                  </p>
+                </div>
+                <div id="myth-actions-3" class="grid grid-cols-2 gap-2">
+                  <button onclick="answerMyth(3, 'mito', true)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Mito</button>
+                  <button onclick="answerMyth(3, 'realidad', false)"
+                    class="py-2.5 rounded-xl bg-white hover:bg-plum-600 hover:text-white font-bold text-sm text-olive-800 border border-beige-300 transition">Es
+                    Realidad</button>
+                </div>
+                <div id="myth-feedback-3" class="hidden mt-3 p-3.5 rounded-2xl text-xs leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 6: TESTIMONIOS Y COMUNIDAD (Portal de Testimonios)
+           =============================================================== -->
+      <div id="tab-content-testimonios" class="tab-panel hidden view-transition">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-plum-100 text-plum-700 font-bold text-xs uppercase tracking-wider">
+              Voz Juvenil en Loreto
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-olive-800">
+              Portal de Testimonios
+            </h1>
+            <p class="text-lg text-olive-700/90">
+              Lee experiencias compartidas por otros jóvenes y envía tu propio testimonio de forma segura.
+            </p>
+          </div>
+
+          <!-- ===============================================================
+               1. LISTA DE TESTIMONIOS PRIMERO (8 Voces Reales y Diversas)
+               =============================================================== -->
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-beige-200 pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-olive-800">Voces de Nuestra Comunidad
+                </h2>
+                <p class="text-xs sm:text-sm text-olive-700 mt-1">Experiencias y aprendizajes compartidos por
+                  adolescentes y jóvenes de Loreto</p>
+              </div>
+              <a href="#form-testimonio"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-apricot-400 hover:bg-apricot-500 text-olive-950 font-bold text-xs sm:text-sm shadow-sm transition">
+                <span>Escribir mi testimonio</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="testimonials-grid">
+              <!-- Testimonio 1 (Foto original subida por el usuario) -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio1.jpg" alt="Lucía"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-plum-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Lucía, 16 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-plum-100 text-plum-700 font-semibold text-xs">Iquitos,
+                        Maynas</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Antes sentía vergüenza de preguntar sobre métodos anticonceptivos y cambios en mi cuerpo. NEXA me
+                    dio la confianza para informarme sin tabúes y tomar decisiones seguras sobre mi futuro."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-plum-600">#EducaciónSinTabúes</span>
+                  <span>Hace 2 días</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 2 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio2.jpg" alt="Valeria"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-apricot-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Valeria, 17 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-apricot-100 text-apricot-700 font-semibold text-xs">Belén,
+                        Iquitos</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Pensaba que mitos como 'en la primera vez no te embarazas' eran ciertos. Gracias a los talleres de
+                    NEXA ahora puedo orientar a mis amigas y desmentir rumores que confunden a tantos jóvenes."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-apricot-600">#MitosYRealidades</span>
+                  <span>Hace 3 días</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 3 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio3.jpg" alt="Mateo"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-olive-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Mateo, 18 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-olive-100 text-olive-700 font-semibold text-xs">Nauta,
+                        Loreto</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "En el colegio casi no nos hablaban claro de ITS ni de prevención. Con la plataforma aprendí que la
+                    responsabilidad y el cuidado mutuo es de ambos, no solo de las mujeres."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-olive-600">#CuidadoResponsable</span>
+                  <span>Hace 4 días</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 4 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio4.jpg" alt="Kallpa"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-plum-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Kallpa, 16 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-plum-100 text-plum-700 font-semibold text-xs">Requena,
+                        Loreto</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Acceder a información validada por GERESA de forma confidencial desde el celular nos da
+                    tranquilidad a quienes vivimos en zonas más alejadas del río Ucayali."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-plum-600">#AccesoConfidencial</span>
+                  <span>Hace 5 días</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 5 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio5.jpg" alt="Renzo"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-olive-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Renzo, 17 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-olive-100 text-olive-700 font-semibold text-xs">Yurimaguas,
+                        Loreto</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Como varón adolescente, sentía presión de aparentar saberlo todo. NEXA me enseñó sobre
+                    consentimiento, respeto y cuidado mutuo. Ahora hablo de esto abiertamente."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-olive-600">#ConsentimientoYRespeto</span>
+                  <span>Hace 1 semana</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 6 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio6.jpg" alt="Luciana"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-plum-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Luciana, 19 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-plum-100 text-plum-700 font-semibold text-xs">Maynas,
+                        Loreto</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Como voluntaria juvenil universitaria en Loreto, veo el impacto real de la falta de ESI. Esta
+                    plataforma es una herramienta vital para empoderar a las nuevas generaciones."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-plum-600">#LiderazgoJuvenil</span>
+                  <span>Hace 1 semana</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 7 -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio7.jpg" alt="Jhoel"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-apricot-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Jhoel, 16 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-apricot-100 text-apricot-700 font-semibold text-xs">Punchana,
+                        Iquitos</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Siempre creí que acudir a la posta médica por orientación era solo para mayores. Descubrí que como
+                    adolescente tengo derecho a recibir atención diferenciada y gratuita."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-apricot-600">#DerechosEnSalud</span>
+                  <span>Hace 2 semanas</span>
+                </div>
+              </div>
+
+              <!-- Testimonio 8 (Con la nueva imagen) -->
+              <div
+                class="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200">
+                <div class="space-y-3">
+                  <div class="flex flex-col items-center text-center space-y-2">
+                    <img src="images/testimonio8.jpg" alt="Tatiana"
+                      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-olive-100 shadow-md mx-auto" />
+                    <div class="space-y-0.5">
+                      <h4 class="font-display font-extrabold text-olive-800 text-base">Tatiana, 17 años</h4>
+                      <span
+                        class="inline-block px-3 py-0.5 rounded-full bg-olive-100 text-olive-700 font-semibold text-xs">Contamana,
+                        Loreto</span>
+                    </div>
+                  </div>
+                  <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">
+                    "Participar en las dinámicas comunitarias de NEXA me enseñó a hablar con mis padres sin miedo. Hoy
+                    en mi familia podemos dialogar con amor, respeto y sin prejuicios."
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                  <span class="font-medium text-olive-600">#DiálogoFamiliar</span>
+                  <span>Hace 2 semanas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               2. FORMULARIO EN LA PARTE DE ABAJO (Para que otros escriban)
+               =============================================================== -->
+          <div id="form-testimonio"
+            class="bg-gradient-to-br from-beige-50 via-white to-beige-100 rounded-[2.5rem] p-7 sm:p-12 border border-beige-200 shadow-card max-w-3xl mx-auto scroll-mt-24">
+            <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
+              <span
+                class="px-3.5 py-1 rounded-full bg-apricot-100 text-apricot-700 font-bold text-xs uppercase tracking-wider inline-block">
+                Tu historia inspira
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-olive-800">
+                ¿Tienes una experiencia o mensaje que compartir?
+              </h3>
+              <p class="text-sm text-olive-700/90 leading-relaxed">
+                Tu testimonio es confidencial y ayudará a otros adolescentes y familias de Loreto a informarse y
+                sentirse acompañados.
+              </p>
+            </div>
+
+            <form onsubmit="handleTestimonialSubmit(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="testi-name" class="block text-xs font-bold text-olive-800 mb-1.5">Nombre o apodo</label>
+                  <input type="text" id="testi-name" required placeholder="Ej. Camila, 16 años"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-beige-200 focus:border-plum-500 focus:ring-2 focus:ring-plum-200 focus:outline-none text-sm shadow-sm" />
+                </div>
+                <div>
+                  <label for="testi-city" class="block text-xs font-bold text-olive-800 mb-1.5">Lugar / Provincia en
+                    Loreto</label>
+                  <input type="text" id="testi-city" required value="Iquitos, Loreto"
+                    placeholder="Ej. Nauta, Maynas, Yurimaguas"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-beige-200 focus:border-plum-500 focus:ring-2 focus:ring-plum-200 focus:outline-none text-sm shadow-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="testi-msg" class="block text-xs font-bold text-olive-800 mb-1.5">Tu testimonio, reflexión o
+                  consejo</label>
+                <textarea id="testi-msg" rows="4" required
+                  placeholder="Escribe tu testimonio, cómo te ayudó la información o qué consejo le darías a otros jóvenes..."
+                  class="w-full px-4 py-3 rounded-2xl bg-white border border-beige-200 focus:border-plum-500 focus:ring-2 focus:ring-plum-200 focus:outline-none text-sm shadow-sm leading-relaxed"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full py-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 active:scale-[0.99] text-olive-950 font-display font-extrabold text-base shadow-glow transition cursor-pointer flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span>Publicar mi testimonio</span>
+              </button>
+            </form>
+          </div>
+
+        </section>
+      </div>
+
+
+      <!-- ===============================================================
+           PESTAÑA 7: CONTACTO Y AYUDA
+           =============================================================== -->
+      <div id="tab-content-contacto" class="tab-panel hidden view-transition">
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-8">
+          <div
+            class="bg-white rounded-[2.5rem] p-7 sm:p-12 border border-beige-200 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <div class="lg:col-span-5 space-y-5">
+              <span
+                class="inline-block px-3.5 py-1 rounded-full bg-apricot-100 text-apricot-600 font-bold text-xs uppercase">Atención
+                y Soporte</span>
+              <h1 class="font-display font-extrabold text-3xl text-olive-800">Contacto y Líneas de Ayuda</h1>
+              <p class="text-olive-700 text-sm leading-relaxed">
+                ¿Tienes alguna consulta confidencial o necesitas orientación sobre centros de salud en Loreto?
+                Escríbenos o utiliza nuestras líneas de ayuda.
+              </p>
+
+              <div class="p-5 rounded-2xl bg-beige-100 space-y-2 border border-beige-200">
+                <p class="font-display font-bold text-sm text-olive-800">Línea de Orientación Gratuita</p>
+                <button onclick="copyHelpLine('113')"
+                  class="w-full py-2.5 bg-apricot-400 hover:bg-apricot-500 text-olive-900 font-bold rounded-xl text-xs transition">
+                  Copiar número de ayuda 113
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between bg-beige-100 px-4 py-3 rounded-2xl">
+                <span class="text-sm font-semibold text-olive-800">Enviar de forma anónima</span>
+                <input type="checkbox" id="contact-anon" onchange="toggleAnonContact()"
+                  class="w-4 h-4 accent-plum-600 cursor-pointer" />
+              </div>
+
+              <div id="contact-identity-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="contact-name" placeholder="Tu nombre o apodo"
+                  class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none text-sm" />
+                <input type="email" id="contact-email" placeholder="Correo para respuesta"
+                  class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none text-sm" />
+              </div>
+
+              <div>
+                <select id="contact-topic"
+                  class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none text-sm text-olive-800 font-medium">
+                  <option value="duda">Tengo una duda sobre Educación Sexual Integral</option>
+                  <option value="taller">Solicitar taller para mi colegio en Loreto</option>
+                  <option value="voluntariado">Quiero ser voluntario/a en NEXA</option>
+                  <option value="ayuda">Necesito orientación médica o psicológica</option>
+                </select>
+              </div>
+
+              <div>
+                <textarea id="contact-message" rows="4" required placeholder="Escribe aquí tu consulta..."
+                  class="w-full px-4 py-3 rounded-2xl bg-beige-100 border border-beige-200 focus:border-plum-500 focus:bg-white focus:outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-olive-900 font-display font-extrabold text-base shadow-glow transition cursor-pointer">
+                Enviar mensaje confidencial
+              </button>
+            </form>
+
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer class="bg-olive-800 text-beige-100 py-10 px-4 sm:px-6 lg:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img src="images/logo_nexa.png" alt="Logo NEXA"
+            class="w-10 h-10 rounded-xl object-cover shadow-sm ring-1 ring-white/20" />
+          <div>
+            <span class="font-display font-extrabold text-lg text-white">NEXA Loreto</span>
+            <p class="text-xs text-beige-200/80">Información respaldada por INEI y GERESA Loreto.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-sm font-medium">
+          <button onclick="switchMainTab('inicio')" class="hover:text-apricot-300 transition">Inicio</button>
+          <button onclick="switchMainTab('esi')" class="hover:text-apricot-300 transition">ESI</button>
+          <button onclick="switchMainTab('familias')" class="hover:text-apricot-300 transition">Familias</button>
+          <button onclick="switchMainTab('metodos')" class="hover:text-apricot-300 transition">Métodos e ITS</button>
+          <button onclick="switchMainTab('testimonios')" class="hover:text-apricot-300 transition">Testimonios</button>
+          <button onclick="handleHeaderAccountClick()" id="footer-account-btn"
+            class="text-apricot-300 hover:underline">Iniciar sesión</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- MODAL GENERAL -->
+  <div id="app-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-olive-900/50 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-[2rem] max-w-lg w-full p-7 sm:p-8 border border-beige-200 shadow-2xl view-transition relative">
+      <button onclick="closeModal()"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-beige-100 hover:bg-beige-200 flex items-center justify-center text-olive-800 font-bold transition">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+
+  <!-- SCRIPT COMPLETO -->
+  <script>
+    let currentUser = {
+      loggedIn: false,
+      name: 'Invitado/a',
+      role: 'Adolescente',
+      city: 'Iquitos, Loreto',
+      email: ''
+    };
+
+    let selectedRole = 'Adolescente';
+    let quizScore = 0;
+    const answeredMyths = new Set();
+
+    function switchAuthTab(tab) {
+      const loginBtn = document.getElementById('tab-btn-login');
+      const registerBtn = document.getElementById('tab-btn-register');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const heroTitle = document.getElementById('auth-hero-title');
+      const heroDesc = document.getElementById('auth-hero-desc');
+
+      if (tab === 'login') {
+        loginBtn.className = 'py-3 px-4 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-plum-200 text-plum-700 shadow-sm';
+        registerBtn.className = 'py-3 px-4 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-olive-700 hover:bg-beige-200/60';
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        heroTitle.textContent = 'NEXA Loreto: Iniciar Sesión';
+        heroDesc.textContent = 'Accede a tu cuenta para continuar con tu aprendizaje y participación en la comunidad.';
+      } else {
+        registerBtn.className = 'py-3 px-4 rounded-xl font-display font-bold text-sm sm:text-base transition-all bg-plum-200 text-plum-700 shadow-sm';
+        loginBtn.className = 'py-3 px-4 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-olive-700 hover:bg-beige-200/60';
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        heroTitle.textContent = 'Crea tu cuenta en NEXA Loreto';
+        heroDesc.textContent = 'Únete para acceder a información oficial de INEI y GERESA Loreto, talleres y recursos.';
+      }
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        if (btn.dataset.role === role) {
+          btn.className = 'role-pill py-2.5 px-3 rounded-full text-xs sm:text-sm font-bold border transition bg-plum-200 border-plum-500 text-plum-700';
+        } else {
+          btn.className = 'role-pill py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium border border-beige-300 bg-white text-olive-700 hover:bg-beige-100 transition';
+        }
+      });
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const namePart = email.split('@')[0];
+      const formattedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+
+      currentUser = {
+        loggedIn: true,
+        name: formattedName || 'Usuario NEXA',
+        role: 'Adolescente',
+        city: 'Loreto',
+        email: email
+      };
+
+      enterMainApp();
+      showToast(`¡Bienvenido/a de vuelta, ${currentUser.name}!`, 'olive');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const city = document.getElementById('reg-city').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+
+      currentUser = {
+        loggedIn: true,
+        name: name,
+        role: selectedRole,
+        city: city,
+        email: email
+      };
+
+      enterMainApp();
+      showToast(`¡Cuenta creada con éxito! Bienvenida/o ${name}.`, 'plum');
+    }
+
+    function quickDemoLogin() {
+      currentUser = {
+        loggedIn: true,
+        name: 'Camila Torres',
+        role: 'Adolescente',
+        city: 'Iquitos, Loreto',
+        email: 'camila@nexa.lor'
+      };
+      enterMainApp();
+      showToast('Sesión iniciada con cuenta demo Loreto.', 'olive');
+    }
+
+    function enterGuestMode() {
+      currentUser = {
+        loggedIn: false,
+        name: 'Invitado/a',
+        role: 'Explorador/a',
+        city: 'Loreto',
+        email: ''
+      };
+      enterMainApp();
+      showToast('Explorando NEXA Loreto en modo libre.', 'olive');
+    }
+
+    function enterMainApp() {
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('main-app-view').classList.remove('hidden');
+      updateAccountHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHeaderAccountClick() {
+      if (!currentUser.loggedIn) {
+        goToAuth('login');
+      } else {
+        openAccountModal();
+      }
+    }
+
+    function handleLogout() {
+      currentUser = {
+        loggedIn: false,
+        name: 'Invitado/a',
+        role: 'Adolescente',
+        city: 'Loreto',
+        email: ''
+      };
+      closeModal();
+      updateAccountHeader();
+      showToast('Has cerrado sesión correctamente.', 'plum');
+    }
+
+    function goToAuth(mode = 'login') {
+      document.getElementById('main-app-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      switchAuthTab(mode);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAccountHeader() {
+      const avatarInitialEl = document.getElementById('user-avatar-initial');
+      const accountLabelEl = document.getElementById('header-account-label');
+      const mobileAccountLabel = document.getElementById('mobile-account-label');
+      const footerAccountBtn = document.getElementById('footer-account-btn');
+
+      if (currentUser.loggedIn) {
+        const initial = currentUser.name.charAt(0).toUpperCase();
+        if (avatarInitialEl) avatarInitialEl.textContent = initial;
+        if (accountLabelEl) accountLabelEl.textContent = currentUser.name.split(' ')[0];
+        if (mobileAccountLabel) mobileAccountLabel.textContent = `Mi perfil (${currentUser.name.split(' ')[0]})`;
+        if (footerAccountBtn) footerAccountBtn.textContent = 'Mi cuenta';
+      } else {
+        if (avatarInitialEl) {
+          avatarInitialEl.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>`;
+        }
+        if (accountLabelEl) accountLabelEl.textContent = 'Iniciar sesión';
+        if (mobileAccountLabel) mobileAccountLabel.textContent = 'Iniciar sesión';
+        if (footerAccountBtn) footerAccountBtn.textContent = 'Iniciar sesión';
+      }
+    }
+
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const target = document.getElementById(`tab-content-${tabName}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-tab px-3.5 py-2 rounded-full font-bold transition bg-olive-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-tab px-3.5 py-2 rounded-full font-semibold text-olive-700 hover:bg-beige-200/70 transition';
+        }
+      });
+
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-bold bg-olive-600 text-white';
+        } else {
+          btn.className = 'nav-tab-mobile block w-full text-left px-4 py-3 rounded-xl font-semibold text-olive-800 hover:bg-beige-100';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function copyHelpLine(number) {
+      const tempInput = document.createElement('input');
+      tempInput.value = number;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Número ${number} copiado al portapapeles.`, 'apricot');
+    }
+
+    const mythExplanations = {
+      1: '¡Correcto! Es un MITO. La evidencia demuestra que la ESI retrasa el inicio sexual y promueve decisiones responsables.',
+      2: '¡Exacto! Es una REALIDAD. El consentimiento siempre es voluntario, claro y reversible.',
+      3: '¡Muy bien! Es un MITO. Usar dos preservativos juntos genera fricción y aumenta el riesgo de rotura.'
+    };
+
+    function answerMyth(id, choice, isCorrect) {
+      const feedbackEl = document.getElementById(`myth-feedback-${id}`);
+      const actionsEl = document.getElementById(`myth-actions-${id}`);
+
+      if (!answeredMyths.has(id) && isCorrect) {
+        quizScore++;
+        document.getElementById('quiz-score-badge').textContent = `Aciertos: ${quizScore} / 3`;
+      }
+      answeredMyths.add(id);
+
+      actionsEl.classList.add('hidden');
+      feedbackEl.classList.remove('hidden');
+
+      if (isCorrect) {
+        feedbackEl.className = 'mt-3 p-3.5 rounded-2xl text-xs leading-relaxed bg-olive-100 text-olive-800 font-medium border border-olive-200';
+        feedbackEl.textContent = mythExplanations[id];
+      } else {
+        feedbackEl.className = 'mt-3 p-3.5 rounded-2xl text-xs leading-relaxed bg-apricot-100 text-olive-900 font-medium border border-apricot-300';
+        feedbackEl.textContent = `¡Buen intento! ${mythExplanations[id].replace('¡Correcto! ', '').replace('¡Exacto! ', '').replace('¡Muy bien! ', '')}`;
+      }
+    }
+
+    function handleTestimonialSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('testi-name').value.trim();
+      const city = document.getElementById('testi-city').value.trim();
+      const msg = document.getElementById('testi-msg').value.trim();
+      const initial = name.charAt(0).toUpperCase() || 'C';
+
+      const grid = document.getElementById('testimonials-grid');
+      const newCard = document.createElement('div');
+      newCard.className = 'bg-white rounded-3xl p-5 border border-plum-200 shadow-card flex flex-col justify-between hover:shadow-lg transition duration-200 ring-2 ring-plum-400/30 animate-pulse-once';
+      newCard.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-plum-600 to-apricot-400 text-white font-display font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-md ring-4 ring-plum-100 mx-auto">
+              ${initial}
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="font-display font-extrabold text-olive-800 text-base">${name}</h4>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-plum-100 text-plum-700 font-semibold text-xs">${city}</span>
+            </div>
+          </div>
+          <p class="text-olive-700 text-xs sm:text-sm italic leading-relaxed text-center pt-1">"${msg}"</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+          <span class="font-medium text-plum-600">#NuevoTestimonio</span>
+          <span class="text-plum-700 font-bold">¡Recién publicado!</span>
+        </div>
+      `;
+      grid.prepend(newCard);
+
+      document.getElementById('testi-name').value = '';
+      document.getElementById('testi-msg').value = '';
+      showToast('¡Tu testimonio ha sido publicado en NEXA Loreto!', 'plum');
+
+      // Scroll to top of testimonials to see the new contribution
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleAnonContact() {
+      const isAnon = document.getElementById('contact-anon').checked;
+      const fields = document.getElementById('contact-identity-fields');
+      if (isAnon) {
+        fields.classList.add('opacity-40', 'pointer-events-none');
+      } else {
+        fields.classList.remove('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-message').value = '';
+      showToast('¡Consulta enviada con éxito al equipo NEXA Loreto!', 'olive');
+    }
+
+    function openAccountModal() {
+      const modalBody = document.getElementById('modal-body');
+      if (currentUser.loggedIn) {
+        modalBody.innerHTML = `
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-plum-500 text-white font-display font-extrabold text-2xl flex items-center justify-center">
+              ${currentUser.name.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-olive-100 text-olive-700 font-bold text-xs">${currentUser.role}</span>
+              <h3 class="font-display font-extrabold text-xl text-olive-800 mt-1">${currentUser.name}</h3>
+              <p class="text-xs text-olive-600">${currentUser.city} • ${currentUser.email || 'Cuenta activa'}</p>
+            </div>
+          </div>
+          <div class="bg-beige-100 rounded-2xl p-4 mb-6 text-xs text-olive-700 space-y-1">
+            <p><strong>Región:</strong> Loreto, Perú</p>
+            <p><strong>Privacidad:</strong> Tus datos están protegidos.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeModal()" class="py-3 rounded-2xl bg-beige-200 hover:bg-beige-300 text-olive-800 font-bold text-sm transition">Seguir navegando</button>
+            <button onclick="handleLogout()" class="py-3 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-olive-900 font-display font-extrabold text-sm transition">Cerrar sesión</button>
+          </div>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <span class="inline-block px-3 py-1 rounded-full bg-apricot-100 text-apricot-600 font-bold text-xs mb-3">Modo Invitado</span>
+          <h3 class="font-display font-extrabold text-2xl text-olive-800 mb-2">Únete a NEXA Loreto</h3>
+          <p class="text-olive-700 text-sm leading-relaxed mb-6">Crea tu cuenta gratuita o inicia sesión para participar en nuestra comunidad.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeModal(); goToAuth('login')" class="py-3 rounded-2xl bg-plum-200 hover:bg-plum-300 text-plum-800 font-bold text-sm transition">Iniciar sesión</button>
+            <button onclick="closeModal(); goToAuth('register')" class="py-3 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-olive-900 font-display font-extrabold text-sm transition">Registrarme</button>
+          </div>
+        `;
+      }
+      const modal = document.getElementById('app-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(message, theme = 'olive') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        olive: 'bg-olive-700 text-white border-olive-500',
+        plum: 'bg-plum-600 text-white border-plum-400',
+        apricot: 'bg-apricot-400 text-olive-900 border-apricot-500 font-bold'
+      };
+
+      toast.className = `pointer-events-auto px-5 py-3.5 rounded-2xl shadow-xl border text-sm flex items-center gap-2.5 view-transition ${colors[theme] || colors.olive}`;
+      toast.innerHTML = `<span>✦</span><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Inicializar estado de la cuenta en el header y footer al cargar la página
+    updateAccountHeader();
+  </script>
+</body>
+
+</html>

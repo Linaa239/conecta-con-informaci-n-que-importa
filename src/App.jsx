@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import TabFamilias from './components/TabFamilias';
 import TabMetodos from './components/TabMetodos';
 import TabMitosYJuegos from './components/TabMitosYJuegos';
+import MobileCarousel from './components/MobileCarousel';
+import MobilePopup from './components/MobilePopup';
 
 const INITIAL_TESTIMONIALS = [
   {
@@ -146,6 +148,7 @@ export default function App() {
   const [testiName, setTestiName] = useState('');
   const [testiCity, setTestiCity] = useState('Iquitos, Loreto');
   const [testiMsg, setTestiMsg] = useState('');
+  const [selectedTestimonialPopup, setSelectedTestimonialPopup] = useState(null);
 
   // Myths Game State
   const [mythsAnswers, setMythsAnswers] = useState({});
@@ -776,7 +779,55 @@ export default function App() {
                   <p className="text-olive-700 text-sm mt-1">Cada sección está diseñada para conectar a jóvenes y familias con la información que necesitan.</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Versión Móvil: Carrusel de Bloques Rápidos */}
+                <MobileCarousel
+                  items={[
+                    {
+                      id: 'esi',
+                      icon: '🌱',
+                      iconBg: 'bg-olive-100 text-olive-700',
+                      title: '¿Qué es la ESI?',
+                      desc: 'Aprende sobre tus derechos, tu cuerpo y la realidad regional de Loreto con datos oficiales.',
+                      linkColor: 'text-olive-600'
+                    },
+                    {
+                      id: 'familias',
+                      icon: '👨‍👩‍👧',
+                      iconBg: 'bg-plum-100 text-plum-700',
+                      title: 'Familias sin Tabúes',
+                      desc: 'Guía especial para padres y tutores, derribando mitos y mejorando el diálogo en casa.',
+                      linkColor: 'text-plum-600'
+                    },
+                    {
+                      id: 'metodos',
+                      icon: '🛡️',
+                      iconBg: 'bg-apricot-100 text-apricot-600',
+                      title: 'Métodos y Prevención ITS',
+                      desc: 'Anticonceptivos, doble protección y explicación clara sobre infecciones de transmisión sexual.',
+                      linkColor: 'text-apricot-600'
+                    }
+                  ]}
+                  accentColor="olive"
+                  label="Desliza las secciones"
+                  renderItem={(block) => (
+                    <div
+                      onClick={() => switchTab(block.id)}
+                      className="bg-white rounded-3xl p-6 border border-beige-200 shadow-card flex flex-col justify-between cursor-pointer active:scale-[0.99] transition"
+                    >
+                      <div>
+                        <div className={`w-12 h-12 rounded-2xl ${block.iconBg} flex items-center justify-center mb-4 text-2xl`}>
+                          {block.icon}
+                        </div>
+                        <h3 className="font-display font-extrabold text-xl text-olive-800 mb-2">{block.title}</h3>
+                        <p className="text-olive-700/80 text-sm leading-relaxed">{block.desc}</p>
+                      </div>
+                      <div className={`mt-5 text-sm font-bold ${block.linkColor}`}>Explorar sección →</div>
+                    </div>
+                  )}
+                />
+
+                {/* Versión Escritorio: Grid 3 columnas */}
+                <div className="hidden md:grid md:grid-cols-3 gap-6">
                   <div
                     onClick={() => switchTab('esi')}
                     className="group bg-white hover:bg-olive-50 rounded-3xl p-7 border border-beige-200 hover:border-olive-300 shadow-card transition-all cursor-pointer flex flex-col justify-between"
@@ -865,7 +916,45 @@ export default function App() {
                   La ESI es un enfoque pedagógico y de salud que articula aspectos biológicos, psicológicos, sociales, afectivos y éticos. Está dirigida a niños, niñas y adolescentes de 12 a 19 años para que reconozcan sus derechos, valoren su cuerpo, practiquen el respeto mutuo y prevengan situaciones de riesgo.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                {/* Versión Móvil: Carrusel de los 3 Ejes */}
+                <div className="pt-2">
+                  <MobileCarousel
+                    items={[
+                      {
+                        id: 1,
+                        badgeClass: 'bg-olive-100 text-olive-700',
+                        title: 'Cuidado del Cuerpo',
+                        desc: 'Conocer los cambios físicos y biológicos con naturalidad y responsabilidad.'
+                      },
+                      {
+                        id: 2,
+                        badgeClass: 'bg-plum-100 text-plum-700',
+                        title: 'Afectividad y Respeto',
+                        desc: 'Establecer vínculos saludables basados en el consentimiento y la empatía.'
+                      },
+                      {
+                        id: 3,
+                        badgeClass: 'bg-apricot-100 text-apricot-600',
+                        title: 'Derechos y Ciudadanía',
+                        desc: 'Ejercer el derecho a recibir información veraz y atención médica confidencial.'
+                      }
+                    ]}
+                    accentColor="olive"
+                    label="Desliza los 3 ejes de la ESI"
+                    renderItem={(eje) => (
+                      <div className="bg-white rounded-3xl p-6 border border-beige-200 shadow-sm">
+                        <div className={`w-10 h-10 rounded-xl ${eje.badgeClass} flex items-center justify-center font-bold mb-3`}>
+                          {eje.id}
+                        </div>
+                        <h3 className="font-display font-bold text-lg text-olive-800 mb-1">{eje.title}</h3>
+                        <p className="text-xs text-olive-700 leading-relaxed">{eje.desc}</p>
+                      </div>
+                    )}
+                  />
+                </div>
+
+                {/* Versión Escritorio: Grid 3 columnas */}
+                <div className="hidden md:grid md:grid-cols-3 gap-6 pt-4">
                   <div className="bg-white rounded-3xl p-6 border border-beige-200 shadow-sm">
                     <div className="w-10 h-10 rounded-xl bg-olive-100 text-olive-700 flex items-center justify-center font-bold mb-3">1</div>
                     <h3 className="font-display font-bold text-lg text-olive-800 mb-1">Cuidado del Cuerpo</h3>
@@ -961,8 +1050,57 @@ export default function App() {
                   </a>
                 </div>
 
-                {/* Grid de 8 Testimonios con información DEBAJO de cada imagen */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {/* VERSIÓN MÓVIL: Carrusel de Testimonios + Popup para leer completo */}
+                <MobileCarousel
+                  items={testimonials}
+                  accentColor="plum"
+                  label="Desliza los testimonios"
+                  renderItem={(testi) => (
+                    <div className="bg-white rounded-3xl p-5 border border-beige-200 shadow-card flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <div className="flex flex-col items-center text-center space-y-2">
+                          {testi.isDynamic ? (
+                            <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-plum-600 to-apricot-400 text-white font-display font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-md ring-4 ring-plum-100 mx-auto">
+                              {testi.initial || 'C'}
+                            </div>
+                          ) : (
+                            <img
+                              src={testi.image}
+                              alt={testi.name}
+                              className={`w-20 h-20 rounded-full object-cover ring-4 ${testi.ring || 'ring-plum-100'} shadow-md mx-auto`}
+                            />
+                          )}
+                          <div className="space-y-0.5">
+                            <h4 className="font-display font-extrabold text-olive-800 text-base">{testi.name}</h4>
+                            <span className={`inline-block px-3 py-0.5 rounded-full font-semibold text-xs ${testi.badgeBg || 'bg-plum-100 text-plum-700'}`}>
+                              {testi.city}
+                            </span>
+                          </div>
+                        </div>
+
+                        <p className="text-olive-700 text-xs italic leading-relaxed text-center line-clamp-3 pt-1">
+                          "{testi.message}"
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTestimonialPopup(testi)}
+                          className="w-full py-2.5 rounded-2xl bg-plum-50 hover:bg-plum-100 text-plum-700 font-bold text-xs transition cursor-pointer"
+                        >
+                          Leer testimonio completo →
+                        </button>
+                      </div>
+
+                      <div className="mt-3 pt-3 border-t border-beige-100 flex items-center justify-between text-[11px] text-olive-600">
+                        <span className={`font-medium ${testi.tagColor || 'text-plum-600'}`}>{testi.tag}</span>
+                        <span>{testi.time}</span>
+                      </div>
+                    </div>
+                  )}
+                />
+
+                {/* VERSIÓN ESCRITORIO: Grid de 8 Testimonios con información DEBAJO de cada imagen */}
+                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {testimonials.map((testi) => (
                     <div
                       key={testi.id}
@@ -1277,6 +1415,38 @@ export default function App() {
         </div>
       )}
 
+      {/* POPUP MÓVIL PARA LEER TESTIMONIO COMPLETO */}
+      <MobilePopup
+        isOpen={!!selectedTestimonialPopup}
+        onClose={() => setSelectedTestimonialPopup(null)}
+        title={selectedTestimonialPopup?.name}
+        badge={selectedTestimonialPopup?.city}
+      >
+        {selectedTestimonialPopup && (
+          <div className="space-y-4 text-center">
+            {selectedTestimonialPopup.isDynamic ? (
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-plum-600 to-apricot-400 text-white font-display font-extrabold text-3xl flex items-center justify-center shadow-md ring-4 ring-plum-100 mx-auto">
+                {selectedTestimonialPopup.initial || 'C'}
+              </div>
+            ) : (
+              <img
+                src={selectedTestimonialPopup.image}
+                alt={selectedTestimonialPopup.name}
+                className={`w-24 h-24 rounded-full object-cover ring-4 ${selectedTestimonialPopup.ring || 'ring-plum-100'} shadow-md mx-auto`}
+              />
+            )}
+            <p className="text-olive-800 text-sm italic leading-relaxed bg-beige-50 p-4 rounded-2xl border border-beige-200">
+              "{selectedTestimonialPopup.message}"
+            </p>
+            <div className="flex items-center justify-between text-xs text-olive-600 pt-1">
+              <span className={`font-semibold ${selectedTestimonialPopup.tagColor || 'text-plum-600'}`}>
+                {selectedTestimonialPopup.tag}
+              </span>
+              <span>{selectedTestimonialPopup.time}</span>
+            </div>
+          </div>
+        )}
+      </MobilePopup>
     </div>
   );
 }

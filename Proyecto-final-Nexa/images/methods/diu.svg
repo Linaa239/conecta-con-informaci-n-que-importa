@@ -1,0 +1,25 @@
+<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="diuGrad" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5E35B1"/>
+      <stop offset="1" stop-color="#311B92"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="#F4F0FA"/>
+  <rect x="25" y="25" width="110" height="110" rx="28" fill="url(#diuGrad)"/>
+  <!-- T-Shape IUD Frame -->
+  <path d="M52 54C52 51 55 48 58 48H102C105 48 108 51 108 54C108 57 105 60 102 60H84V110C84 113 81 115 78 115H82V60H58C55 60 52 57 52 54Z" fill="#FAF8F5"/>
+  <!-- Copper Coils -->
+  <rect x="76" y="66" width="8" height="2" fill="#FFB74D"/>
+  <rect x="76" y="72" width="8" height="2" fill="#FFB74D"/>
+  <rect x="76" y="78" width="8" height="2" fill="#FFB74D"/>
+  <rect x="76" y="84" width="8" height="2" fill="#FFB74D"/>
+  <rect x="76" y="90" width="8" height="2" fill="#FFB74D"/>
+  <!-- Strings at bottom -->
+  <path d="M78 115C76 122 74 126 72 132M82 115C84 122 86 126 88 132" stroke="#CBD7AE" stroke-width="2" stroke-linecap="round"/>
+  <!-- 5 a 10 years badge -->
+  <g transform="translate(45, 20)">
+    <rect width="70" height="18" rx="9" fill="#FFB74D"/>
+    <text x="35" y="13" fill="#33411C" font-family="sans-serif" font-weight="bold" font-size="9" text-anchor="middle">5 A 10 AÑOS</text>
+  </g>
+</svg>

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import MobileCarousel from './MobileCarousel';
+import MobilePopup from './MobilePopup';
 
 const CONTRACEPTIVE_METHODS = [
   {
@@ -101,6 +103,25 @@ const CONTRACEPTIVE_METHODS = [
 
 export default function TabMetodos() {
   const [filterCat, setFilterCat] = useState('Todos');
+  const [selectedMethodPopup, setSelectedMethodPopup] = useState(null);
+
+  const itsCards = [
+    {
+      id: 'vih',
+      title: 'VIH / SIDA',
+      desc: 'Ataca el sistema inmune. Prevenible con preservativo y tratable con TARGA gratuito.'
+    },
+    {
+      id: 'vph',
+      title: 'VPH (Papiloma)',
+      desc: 'Virus muy común. Prevenible mediante vacuna gratuita en el esquema nacional y controles médicos.'
+    },
+    {
+      id: 'sifilis',
+      title: 'Sífilis y Clamidia',
+      desc: 'Infecciones bacterianas curables con tratamiento médico oportuno en cualquier posta de salud.'
+    }
+  ];
 
   const categories = ['Todos', 'Barrera', 'Hormonales', 'Larga Duración', 'Emergencia'];
 
@@ -143,8 +164,61 @@ export default function TabMetodos() {
           ))}
         </div>
 
-        {/* Grid detallado de Métodos Anticonceptivos con Imágenes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* VERSIÓN MÓVIL: Carrusel de Métodos + Popup de Detalles */}
+        <MobileCarousel
+          items={filteredMethods}
+          accentColor="olive"
+          label="Desliza para ver los métodos"
+          renderItem={(method) => (
+            <article className="bg-white rounded-[2rem] border border-beige-200 shadow-card overflow-hidden flex flex-col">
+              <div className="relative h-48 bg-beige-100 overflow-hidden border-b border-beige-200">
+                <img src={method.image} alt={method.name} className="w-full h-full object-cover" />
+                <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-olive-800 font-bold text-[11px] shadow-sm">
+                    {method.category}
+                  </span>
+                  <span
+                    className={`px-3 py-1 rounded-full font-bold text-[11px] shadow-sm ${
+                      method.protectsITS
+                        ? 'bg-olive-600 text-white'
+                        : 'bg-apricot-100 text-apricot-700'
+                    }`}
+                  >
+                    {method.protectsITS ? '✓ Protege ITS' : '✕ No protege ITS'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 space-y-3">
+                <h2 className="font-display font-extrabold text-lg text-olive-800 leading-snug">
+                  {method.name}
+                </h2>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="px-2.5 py-1 rounded-lg bg-plum-50 text-plum-700 font-bold">
+                    Eficacia: {method.effectiveness}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-beige-100 text-olive-700 font-semibold">
+                    {method.duration}
+                  </span>
+                </div>
+                <p className="text-xs text-olive-700 line-clamp-2 leading-relaxed">
+                  {method.howItWorks}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedMethodPopup(method)}
+                  className="w-full py-3 rounded-2xl bg-olive-600 hover:bg-olive-700 text-white font-display font-bold text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Ver detalles, uso y disponibilidad</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </article>
+          )}
+        />
+
+        {/* VERSIÓN ESCRITORIO: Grid detallado de Métodos Anticonceptivos con Imágenes */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredMethods.map((method) => (
             <article
               key={method.id}
@@ -235,28 +309,80 @@ export default function TabMetodos() {
           <p className="text-plum-100 text-sm sm:text-base leading-relaxed">
             Las ITS son infecciones que se contagian principalmente durante las relaciones sexuales sin protección. Muchas no presentan síntomas al inicio, por lo que el uso del preservativo y los chequeos médicos periódicos en centros de salud de GERESA Loreto son fundamentales.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-plum-700/80 p-4 rounded-2xl">
-              <strong className="block text-apricot-300 mb-1">VIH / SIDA</strong>
-              <p className="text-xs text-plum-100">
-                Ataca el sistema inmune. Prevenible con preservativo y tratable con TARGA gratuito.
-              </p>
-            </div>
-            <div className="bg-plum-700/80 p-4 rounded-2xl">
-              <strong className="block text-apricot-300 mb-1">VPH (Papiloma)</strong>
-              <p className="text-xs text-plum-100">
-                Virus muy común. Prevenible mediante vacuna gratuita en el esquema nacional y controles médicos.
-              </p>
-            </div>
-            <div className="bg-plum-700/80 p-4 rounded-2xl">
-              <strong className="block text-apricot-300 mb-1">Sífilis y Clamidia</strong>
-              <p className="text-xs text-plum-100">
-                Infecciones bacterianas curables con tratamiento médico oportuno en cualquier posta de salud.
-              </p>
-            </div>
+          {/* Carrusel móvil para las 3 ITS */}
+          <div className="sm:hidden">
+            <MobileCarousel
+              items={itsCards}
+              accentColor="apricot"
+              label="Desliza las ITS"
+              renderItem={(its) => (
+                <div className="bg-plum-700/90 p-5 rounded-2xl border border-plum-500/40">
+                  <strong className="block text-apricot-300 text-base mb-1.5">{its.title}</strong>
+                  <p className="text-xs text-plum-100 leading-relaxed">{its.desc}</p>
+                </div>
+              )}
+            />
+          </div>
+
+          <div className="hidden sm:grid sm:grid-cols-3 gap-4 pt-2">
+            {itsCards.map((its) => (
+              <div key={its.id} className="bg-plum-700/80 p-4 rounded-2xl">
+                <strong className="block text-apricot-300 mb-1">{its.title}</strong>
+                <p className="text-xs text-plum-100">{its.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* POPUP MÓVIL PARA DETALLES DE MÉTODO ANTICONCEPTIVO */}
+      <MobilePopup
+        isOpen={!!selectedMethodPopup}
+        onClose={() => setSelectedMethodPopup(null)}
+        title={selectedMethodPopup?.name}
+        badge={selectedMethodPopup?.category}
+      >
+        {selectedMethodPopup && (
+          <div className="space-y-4">
+            <img
+              src={selectedMethodPopup.image}
+              alt={selectedMethodPopup.name}
+              className="w-full h-44 object-cover rounded-2xl border border-beige-200"
+            />
+            <div className="flex flex-wrap gap-2 text-xs">
+              <span className="px-2.5 py-1 rounded-lg bg-plum-50 text-plum-700 font-bold">
+                Eficacia: {selectedMethodPopup.effectiveness}
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-beige-100 text-olive-700 font-semibold">
+                {selectedMethodPopup.duration}
+              </span>
+              <span
+                className={`px-2.5 py-1 rounded-lg font-bold ${
+                  selectedMethodPopup.protectsITS
+                    ? 'bg-olive-100 text-olive-800'
+                    : 'bg-apricot-100 text-apricot-700'
+                }`}
+              >
+                {selectedMethodPopup.protectsITS ? '✓ Protege contra ITS' : '✕ No protege contra ITS'}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-olive-700 leading-relaxed">
+              <strong>¿Cómo funciona?</strong> {selectedMethodPopup.howItWorks}
+            </p>
+            <ul className="space-y-1.5 text-xs text-olive-700 list-disc list-inside bg-beige-50 p-3.5 rounded-2xl border border-beige-200">
+              {selectedMethodPopup.details.map((detail, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {detail}
+                </li>
+              ))}
+            </ul>
+            <div className="p-3.5 rounded-2xl bg-olive-50 border border-olive-200 text-xs font-semibold text-olive-800 flex items-center gap-2">
+              <span>🏥</span>
+              <span>{selectedMethodPopup.availability}</span>
+            </div>
+          </div>
+        )}
+      </MobilePopup>
     </div>
   );
 }

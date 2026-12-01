@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import MobileCarousel from './MobileCarousel';
+import MobilePopup from './MobilePopup';
 
 const MYTHS_AND_TRUTHS_GUIDE = [
   {
@@ -202,6 +204,7 @@ const SCENARIOS = [
 
 export default function TabMitosYJuegos() {
   const [activeGame, setActiveGame] = useState('quiz'); // 'quiz' | 'memory' | 'match' | 'scenarios'
+  const [selectedMythPopup, setSelectedMythPopup] = useState(null);
 
   // Game 1: Dynamic Step-by-Step Quiz with Streak
   const [quizIdx, setQuizIdx] = useState(0);
@@ -332,8 +335,47 @@ export default function TabMitosYJuegos() {
             </p>
           </div>
 
-          {/* Lista VERTICAL de Mitos y Verdades con imagen acorde */}
-          <div className="max-w-4xl mx-auto space-y-6">
+          {/* VERSIÓN MÓVIL: Carrusel de Mitos + Popup con la Verdad Científica */}
+          <MobileCarousel
+            items={MYTHS_AND_TRUTHS_GUIDE}
+            accentColor="plum"
+            label="Desliza los mitos y descubre la verdad"
+            renderItem={(item, idx) => (
+              <article className="bg-white rounded-[2rem] border border-beige-200 shadow-card overflow-hidden flex flex-col">
+                <div className="bg-beige-100 flex items-center justify-center p-4 border-b border-beige-200">
+                  <img
+                    src={item.image}
+                    alt={item.topic}
+                    className="w-full h-40 object-contain rounded-2xl"
+                  />
+                </div>
+                <div className="p-5 space-y-3.5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-plum-600 block">
+                    #{idx + 1} • {item.topic}
+                  </span>
+                  <div className="p-3.5 rounded-2xl bg-apricot-100/75 border border-apricot-200">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-apricot-700 mb-1">
+                      <span>✕</span> Mito común
+                    </span>
+                    <p className="font-display font-bold text-sm text-olive-900 leading-snug">
+                      {item.myth}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMythPopup(item)}
+                    className="w-full py-3 rounded-2xl bg-olive-600 hover:bg-olive-700 text-white font-display font-bold text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <span>✓ Ver Verdad Científica</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </article>
+            )}
+          />
+
+          {/* VERSIÓN ESCRITORIO: Lista VERTICAL de Mitos y Verdades con imagen acorde */}
+          <div className="hidden md:block max-w-4xl mx-auto space-y-6">
             {MYTHS_AND_TRUTHS_GUIDE.map((item, idx) => (
               <article
                 key={item.id}
@@ -744,7 +786,71 @@ export default function TabMitosYJuegos() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Versión Móvil: Carrusel de Historias */}
+              <div className="lg:hidden">
+                <MobileCarousel
+                  items={SCENARIOS}
+                  accentColor="apricot"
+                  label="Desliza los casos reales"
+                  renderItem={(sc) => {
+                    const chosenIdx = scenarioChoices[sc.id];
+                    const chosenOption = chosenIdx !== undefined ? sc.options[chosenIdx] : null;
+                    return (
+                      <div className="bg-beige-100 rounded-3xl overflow-hidden border border-beige-200 flex flex-col justify-between">
+                        <div>
+                          <img
+                            src={sc.image}
+                            alt={sc.title}
+                            className="w-full h-36 object-cover border-b border-beige-200 bg-white"
+                          />
+                          <div className="p-5 space-y-2.5">
+                            <span className="px-3 py-1 rounded-full bg-apricot-100 text-apricot-700 font-bold text-xs inline-block">
+                              Caso #{sc.id}: {sc.title}
+                            </span>
+                            <p className="text-xs text-olive-800 font-medium leading-relaxed">{sc.situation}</p>
+                          </div>
+                        </div>
+
+                        <div className="px-5 pb-5 space-y-3">
+                          <div className="space-y-2">
+                            {sc.options.map((opt, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setScenarioChoices(prev => ({ ...prev, [sc.id]: idx }))}
+                                className={`w-full text-left p-3 rounded-2xl border text-xs transition cursor-pointer ${
+                                  chosenIdx === idx
+                                    ? opt.isBest
+                                      ? 'bg-olive-600 text-white border-olive-600 font-bold'
+                                      : 'bg-apricot-400 text-olive-950 border-apricot-500 font-bold'
+                                    : 'bg-white border-beige-300 text-olive-800 hover:bg-beige-50'
+                                }`}
+                              >
+                                {opt.text}
+                              </button>
+                            ))}
+                          </div>
+
+                          {chosenOption && (
+                            <div
+                              className={`p-3 rounded-2xl text-xs leading-relaxed border ${
+                                chosenOption.isBest
+                                  ? 'bg-olive-100 border-olive-300 text-olive-900'
+                                  : 'bg-apricot-100 border-apricot-300 text-olive-900'
+                              }`}
+                            >
+                              {chosenOption.feedback}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  }}
+                />
+              </div>
+
+              {/* Versión Escritorio: Grid 3 columnas */}
+              <div className="hidden lg:grid lg:grid-cols-3 gap-6">
                 {SCENARIOS.map((sc) => {
                   const chosenIdx = scenarioChoices[sc.id];
                   const chosenOption = chosenIdx !== undefined ? sc.options[chosenIdx] : null;
@@ -804,6 +910,42 @@ export default function TabMitosYJuegos() {
           )}
         </div>
       </section>
+
+      {/* POPUP MÓVIL PARA VERDAD CIENTÍFICA */}
+      <MobilePopup
+        isOpen={!!selectedMythPopup}
+        onClose={() => setSelectedMythPopup(null)}
+        title={selectedMythPopup?.topic}
+        badge="✓ Verdad Científica"
+      >
+        {selectedMythPopup && (
+          <div className="space-y-4">
+            <div className="bg-beige-100 rounded-2xl p-3 flex justify-center border border-beige-200">
+              <img
+                src={selectedMythPopup.image}
+                alt={selectedMythPopup.topic}
+                className="w-44 h-32 object-contain"
+              />
+            </div>
+            <div className="p-3.5 rounded-2xl bg-apricot-100/75 border border-apricot-200">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-apricot-700 block mb-1">
+                ✕ Mito común
+              </span>
+              <p className="font-display font-bold text-sm text-olive-900">
+                {selectedMythPopup.myth}
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl bg-olive-50 border border-olive-200">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-olive-700 block mb-1">
+                ✓ La verdad basada en ciencia
+              </span>
+              <p className="text-sm text-olive-800 leading-relaxed">
+                {selectedMythPopup.truth}
+              </p>
+            </div>
+          </div>
+        )}
+      </MobilePopup>
     </div>
   );
 }
